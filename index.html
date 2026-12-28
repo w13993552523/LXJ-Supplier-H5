@@ -1,0 +1,3560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f6">
+<title>老乡鸡 · 供应商采集</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#192922;
+  --muted:#74817d;
+  --green:#008257;
+  --dark:#104333;
+  --mint:#e9f7f0;
+  --paper:#f4f6f7;
+  --line:#ebefee;
+  --danger:#c14541;
+  --width:440px;
+  --safe:env(safe-area-inset-bottom,0px);
+  --top:env(safe-area-inset-top,0px);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:#e6ebe9;
+  -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.5;cursor:default}
+button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,.file-picker:active{filter:brightness(.94);opacity:.82}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;display:block;flex:none}
+a{color:var(--green)}
+h1{font-size:23px;font-weight:680}
+h2{font-size:17px;font-weight:650}
+small,.muted{font-size:13px;color:var(--muted);font-weight:400}
+#app{max-width:var(--width);min-height:100vh;min-height:100dvh;margin:auto;background:var(--paper)}
+@media(min-width:520px){
+  #app{box-shadow:0 0 40px #1e4f3b0a}
+}
+.content{padding:14px 14px calc(88px + var(--safe))}
+.surface,.flat-list{background:white;border-radius:15px}
+.between,.toolbar,.section-head,.topline,.brand,.account,.dialog-head,.entry header,.guide-action,.add-batch,.button,.login-field,.welcome p{display:flex;align-items:center}
+.between,.section-head,.topline,.entry header,.dialog-head{justify-content:space-between;gap:10px}
+.heading,.current{font-size:17px;font-weight:600}
+.bar{position:sticky;top:0;height:calc(52px + var(--top));padding:var(--top) 44px 0;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.bar h1{font-size:17px;text-align:center;line-height:1.25}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;position:absolute;left:3px;bottom:4px}
+.masthead,.login-top{position:relative;isolation:isolate;overflow:hidden;background:#e5f7ee}
+.masthead{padding:calc(8px + var(--top)) 19px 0;height:calc(161px + var(--top))}
+.landscape{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.topline{height:38px}
+.brand{white-space:nowrap;gap:6px;color:var(--green)}
+.brand b{font-size:18px;font-weight:800;letter-spacing:-.035em}
+.brand span{padding-left:9px;margin-left:3px;border-left:1px solid #b6dace;color:#426658;font-size:13px;line-height:1.05}
+.logo{background:var(--green);border-radius:9px;width:28px;height:28px;display:grid;place-items:center;color:white}
+.logo svg{width:22px;height:22px}
+.guide-action{gap:4px;color:#31594a;font-size:12px;font-weight:500;min-height:36px}
+.guide-action svg{width:16px;height:16px}
+.welcome{margin-top:16px}
+.welcome h1{font-size:25px;line-height:1.36;letter-spacing:.02em;color:#13392d}
+.welcome p{gap:5px;font-size:13px;color:#496a5d;margin-top:6px}
+.welcome p svg{width:15px;height:15px}
+#app[data-page=work] main{position:relative;padding-top:0;margin-top:-20px}
+.section-head{margin:19px 3px 10px}
+.section-head:first-child{margin-top:3px}
+.raw-area,.goods-area{padding:15px 16px 0}
+.raw-area{padding-bottom:17px}
+.material-picker{margin-bottom:12px}
+.raw-area .section-head,.goods-area .section-head{margin:0 0 13px}
+.goods-area{margin-top:12px;padding-top:13px;padding-bottom:4px}
+.raw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stage-link{display:flex;align-items:center;text-align:left;gap:11px;width:100%;font-size:15px}
+.stage-link b,.list-row b{font-weight:560}
+.raw-grid .stage-link{display:grid;grid-template-columns:42px 1fr;grid-template-rows:23px 19px;gap:1px 10px;position:relative}
+.raw-grid .stage-link:last-child{padding-left:12px;border-left:1px solid var(--line)}
+.raw-grid .tile-icon{grid-row:span 2;width:42px;height:42px;border-radius:13px}
+.raw-grid .tile-icon svg{width:24px;height:24px}
+.raw-grid .arrow{display:none}
+.raw-grid .badge,.raw-grid small{justify-self:start;background:none;padding:0;font-size:12px;color:var(--muted);white-space:normal}
+.raw-grid .badge.draft{color:#ad661c}
+.tile-icon{color:#00875c;background:#e4f6ee;border-radius:11px;height:36px;width:36px;display:grid;place-items:center;flex:none}
+.tile-icon svg{width:21px;height:21px;stroke-width:1.8}
+.tile-icon.storage,.tile-icon.box,.tile-icon.pond{background:#e9f2ff;color:#3979c5}
+.tile-icon.check,.tile-icon.plot{background:#fff2df;color:#c07b22}
+.tile-icon.truck,.tile-icon.book{background:#e6f6f6;color:#128788}
+.add-batch{justify-content:center;font-size:13px;font-weight:570;gap:3px;padding:6px 10px;background:var(--mint);color:var(--green);border-radius:8px}
+.add-batch svg{width:15px;height:15px;stroke-width:2.1}
+.pickers{border-radius:11px;background:#f5f8f7;padding:0 13px}
+.picker{display:flex;align-items:center;gap:11px;width:100%;min-height:45px;padding:8px 0;text-align:left}
+.picker+.picker{border-top:1px solid #e6ecea}
+.picker span{font-size:13px;color:#667671;flex:none}
+.picker b{font-size:14px;font-weight:570;flex:1;overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+.picker svg{width:16px;height:16px;color:#6f837a;stroke-width:2}
+.process-list{margin-top:5px}
+.process-list .stage-link{min-height:58px}
+.process-list .stage-link+.stage-link,.flat-list .list-row+.list-row,.dialog-body .list-row+.list-row{border-top:1px solid var(--line)}
+.process-list b{flex:1}
+.arrow svg{height:16px;width:16px;stroke-width:1.9;color:#a4b0ab}
+.badge{color:#007952;font-size:12px;background:#e9f7f0;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.draft{color:#a76618;background:#fff3df}
+.expired{color:var(--danger);background:#fdedec}
+.nav,.actions{position:fixed;z-index:7;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,var(--width));border-top:1px solid var(--line);background:#fff}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);padding:5px 4px calc(5px + var(--safe))}
+.nav button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:3px;color:#75827d;font-size:11px}
+.nav svg{width:23px;height:23px;stroke-width:1.75}
+.nav [aria-current]{color:var(--green);font-weight:650}
+.nav [aria-current] svg{fill:#c1edda;stroke-width:2}
+.nav [aria-current][data-id=work] svg{fill:#00865c;stroke:#00865c}
+.nav [aria-current][data-id=work] svg path:last-child{fill:none;stroke:#e4f6ee}
+.actions{padding:10px 16px calc(10px + var(--safe));display:flex;gap:12px}
+.actions .button{flex:1}
+.actions .outline{flex:.68}
+.button,.text-btn{color:var(--green);font-weight:560}
+.button{padding:10px 16px;min-height:44px;justify-content:center;gap:5px;background:var(--mint);border-radius:10px}
+.primary{background:var(--green);color:#fff}
+.outline{border:1px solid #bdddd0;background:#fff}
+.danger{color:var(--danger);background:#fff1ef}
+.logout{background:white;margin-top:25px;min-height:52px;color:var(--danger)}
+.wide{width:100%}
+.text-btn{font-size:14px;padding:7px 0}
+.toolbar{gap:12px}
+.list{display:grid;gap:9px}
+.flat-list{display:block;padding:0 16px}
+.list-row{display:flex;width:100%;text-align:left;align-items:center;gap:11px;min-height:64px;padding:14px 0;border-radius:0}
+.list-row .grow{flex:1;overflow-wrap:anywhere;min-width:0}
+.list-row .grow small{display:block;margin-top:4px;font-size:12px}
+.empty{padding:40px 10px;color:var(--muted);font-size:14px;text-align:center}
+.context{padding:4px 16px 12px}
+.context .picker{min-height:48px}
+.context p{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px}
+.account{gap:15px;padding:24px 17px;margin-bottom:14px}
+.account .tile-icon{width:54px;height:54px;border-radius:50%}
+.account .tile-icon svg{width:27px;height:27px}
+.account b{font-size:19px}
+.account p{margin-top:5px}
+.article{padding:19px;line-height:1.85}
+.article h2{margin:18px 0 6px;font-size:16px}
+.article li,.article p{font-size:14px}
+.article ol,.article ul{padding-left:21px;margin:7px 0}
+.intro{font-size:13px;line-height:1.6;color:#60706a;margin:0 0 12px}
+.between .button{font-size:14px;flex:none;padding:7px 12px;min-height:40px}
+.between svg{height:17px;width:17px}
+.search-wrap{display:flex;align-items:center;gap:6px;background:#fff;border-radius:11px;flex:1;padding:0 11px;min-width:0}
+.search{width:100%;height:40px;border:0;background:none;font-size:15px}
+.search-wrap svg{color:#95a19b}
+.batch-info,.batch-context{padding:13px 16px;background:#e4f3ec;color:#225845;border-radius:12px;margin-bottom:12px}
+.batch-info h2{font-size:16px;overflow-wrap:anywhere}
+.batch-info p{font-size:13px;margin-top:3px}
+.batch-context b{margin-left:10px}
+.fields,.data-panel:not(.batch-info){margin-bottom:12px;padding:0 16px 3px}
+.fields h2,.data-panel:not(.batch-info) h2{font-size:16px;padding:15px 0 7px}
+.field{display:grid;align-items:center;gap:9px;grid-template-columns:minmax(88px,35%) minmax(0,1fr);min-height:53px;padding:6px 0;font-size:14px}
+.field+.field{border-top:1px solid var(--line)}
+.field>label,.read>span{color:#46544f;overflow-wrap:anywhere}
+.field em,.bad{font-style:normal;color:var(--danger);margin-left:3px;font-size:13px}
+.field small{grid-column:1/-1;font-size:12px}
+.field input,.field select,.field textarea{background:transparent;min-height:40px;width:100%;max-width:100%;text-align:right;border:0;padding:4px 0;outline:none;border-radius:0}
+.field input:read-only{color:var(--muted)}
+.field:focus-within{box-shadow:inset 0 -1px var(--green)}
+input::placeholder,textarea::placeholder{color:#93a099;opacity:1}
+.field select{text-align-last:right;overflow:hidden;text-overflow:ellipsis;padding-right:21px;appearance:none;background:url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 3l5 5-5 5' fill='none' stroke='%2394a49b' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") right center no-repeat}
+.field select:has(option:first-child:checked){color:#92a099}
+.field input[type=date],.field input[type=datetime-local]{font-size:14px;font-variant-numeric:tabular-nums;min-width:0}
+.field input::-webkit-date-and-time-value{text-align:right}
+.read>div{overflow-wrap:anywhere;text-align:right}
+.field.stacked,.field.attachment{display:flex;align-items:center;flex-wrap:wrap;padding:13px 0;gap:9px 12px}
+.field.stacked>label,.field.attachment>label:first-child{width:100%}
+.field.stacked input,.field.stacked select,.field.attachment input[type=text],.field textarea{text-align:left;text-align-last:left;background-color:#f6f8f7;border-radius:8px;padding:8px}
+.field textarea{min-height:76px;resize:vertical}
+.file-picker{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #b6cbc1;border-radius:9px;background:#f7faf9;color:#406753!important;padding:10px 13px;font-size:13px}
+.file-picker svg{width:19px;height:19px}
+.field .file-picker input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-current{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13px;overflow-wrap:anywhere}
+.attachment button{font-size:13px}
+.sections{position:sticky;top:calc(52px + var(--top));background:white;margin:-14px -14px 12px;z-index:4;display:flex;overflow:auto;scrollbar-width:none;padding:0 16px;gap:22px}
+.sections::-webkit-scrollbar{display:none}
+.sections button{flex:none;position:relative;white-space:nowrap;font-size:14px;color:#5b6f64;min-height:44px}
+.sections [aria-pressed=true]{color:var(--green);font-weight:650}
+.sections [aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:3px;border-radius:2px;background:var(--green)}
+[data-section],.entry,.bad{scroll-margin-top:calc(108px + var(--top))}
+.group{margin-bottom:10px;overflow:hidden}
+.group summary{display:flex;align-items:center;gap:4px;font-weight:600;min-height:54px;list-style:none;padding:11px 16px;cursor:pointer}
+.group summary::-webkit-details-marker{display:none}
+.group summary small{margin-left:auto}
+.group summary::after{content:"";width:8px;height:8px;border:solid #99a79f;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 3px 0 9px}
+.group[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.group-body{padding:0 15px 16px}
+.entry{margin-bottom:13px}
+.entry header{background:#f2f7f4;border-radius:7px;padding:0 11px;min-height:36px;margin-top:5px}
+.entry header span{font-weight:600;font-size:13px;color:#52665b}
+.entry header button{font-size:13px;color:#a75042}
+.group-body .button{font-size:14px;min-height:40px}
+#form-error{padding:10px;color:var(--danger);background:#fff1ef;border-radius:6px;margin:6px 0}
+.login{background:white;min-height:100vh;min-height:100dvh}
+.login-top{height:calc(170px + var(--top));padding:calc(40px + var(--top)) 26px 0}
+.login .brand b{font-size:22px}
+.login .logo{width:34px;height:34px}
+.login .logo svg{width:27px;height:27px}
+.login .brand span{font-size:15px}
+.auth{position:relative;margin-top:-16px;background:white;border-radius:22px 22px 0 0;padding:34px 27px 28px}
+.auth h1{font-size:25px;margin-bottom:6px}
+.auth>p.muted{margin-bottom:23px}
+.login-field{gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-height:64px}
+.login-field:focus-within{border-color:var(--green)}
+.login-field svg{color:#789086;width:21px;height:21px}
+.login-field input{flex:1;font-size:16px;border:0;outline:none;background:none}
+.login-field button{white-space:nowrap}
+.auth button.wide{margin-top:31px;min-height:49px;font-size:16px}
+.auth #code-status,.auth .bad{margin:12px 0 0;font-size:13px}
+dialog{margin:auto auto 0;padding:0 18px calc(18px + var(--safe));width:min(100%,var(--width));max-width:100%;max-height:80dvh;border:0;border-radius:21px 21px 0 0;overscroll-behavior:contain;color:var(--ink)}
+dialog::backdrop{background:#10251e66}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{padding:17px 0 12px;background:white;position:sticky;top:0;z-index:1}
+.dialog-head h2{font-size:17px;overflow-wrap:anywhere}
+.dialog-head button{width:30px;height:30px;background:#f3f5f4;color:#64756c;font-size:21px;border-radius:50%;flex:none;line-height:1}
+.dialog-body .list-row{min-height:55px}
+.dialog-body .list-row:has(.badge) b{color:var(--green)}
+.dialog-body img{max-width:100%;max-height:56dvh;object-fit:contain}
+.dialog-body iframe{width:100%;height:56dvh;border:0}
+.dialog-body>.button{margin-top:12px}
+.dialog-body .toolbar{margin-top:14px}
+#toast{position:fixed;z-index:10;bottom:calc(82px + var(--safe));left:50%;transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100% - 32px));pointer-events:none;color:white;background:#1b3029ed;padding:11px 18px;border-radius:10px;font-size:14px;text-align:center}
+#toast:empty{display:none}
+@media(max-width:365px){
+  .raw-grid{gap:7px}
+  .raw-grid .stage-link{grid-template-columns:34px 1fr;gap:1px 7px}
+  .raw-grid .stage-link:last-child{padding-left:7px}
+  .raw-grid .tile-icon{width:34px;height:36px;border-radius:10px}
+  .raw-grid .tile-icon svg{width:21px;height:21px}
+  .raw-area,.goods-area{padding-inline:12px}
+  .brand span{font-size:12px}
+  .welcome h1{font-size:23px}
+  .field:has(input[type=datetime-local]){grid-template-columns:1fr;gap:1px;padding-top:12px}
+  .field input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+  .field input[type=datetime-local]{text-align:left}
+}
+@media(max-height:740px){
+  .masthead{height:calc(140px + var(--top))}
+  .welcome{margin-top:8px}
+  .process-list .stage-link{min-height:51px}
+  .picker{min-height:41px}
+  #app[data-page=work] main{padding-bottom:calc(72px + var(--safe))}
+  .raw-area,.goods-area{padding-top:12px}
+  .raw-area{padding-bottom:13px}
+}
+@media(min-height:800px){
+  .process-list .stage-link{min-height:65px}
+  .raw-area{padding-block:18px 21px}
+  .raw-area .section-head{margin-bottom:17px}
+  .goods-area{padding-top:16px;padding-bottom:7px;margin-top:14px}
+  .picker{min-height:49px}
+}
+@media(min-height:870px){
+  .process-list .stage-link{min-height:70px}
+  .stage-link{font-size:16px}
+}
+@media(pointer:coarse){
+  .field input,.field select,.field textarea,.search{font-size:16px}
+}
+.context{padding-block:3px}
+.stage-product{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 14px;font-size:17px}
+.lot-card,.transport-na{padding:14px 16px;margin-bottom:12px}
+.lot-card h2{font-size:16px}
+.lot-card h2 small{margin-left:4px;color:var(--green);font-size:12px}
+.lot-line{margin:12px 0 0}
+.lot-line header{background:#f0f7f4;padding:10px 11px;color:var(--dark);font-variant-numeric:tabular-nums}
+.lot-line header div{min-width:0;overflow-wrap:anywhere}
+.lot-line header button{flex:none}
+.lot-card small,.lot-hint{font-size:12px}
+.lot-hint{color:var(--muted);margin:10px 0 2px}
+.lot-line small,.lot-option small{display:block;margin-top:2px;font-size:12px}
+.lot-search{background:var(--paper);margin-top:3px}
+.lot-create summary{list-style:none;font-size:14px;font-weight:600;color:var(--green);cursor:pointer;padding:14px 0}
+.lot-create summary::-webkit-details-marker{display:none}
+.lot-create form{padding:0 12px 12px;background:#f7f9f8;border-radius:10px;margin-bottom:12px}
+.lot-create .button{font-size:14px;margin-top:8px;background:var(--mint);min-height:40px}
+.lot-option,.lot-footer label{display:flex;gap:12px;align-items:center;cursor:pointer}
+.lot-option{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.lot-option b{font-weight:550}
+.lot-option input,.lot-footer input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--green)}
+.lot-option:has(:checked) b{color:var(--green)}
+.lot-footer{position:sticky;bottom:0;padding:10px 0 calc(10px + var(--safe));background:white;border-top:1px solid var(--line)}
+dialog:has(.lot-footer){padding-bottom:0}
+.lot-footer .button{min-width:51%}
+.lot-footer label{padding:11px 0}
+@media(max-width:365px){
+  .lot-card{padding:12px}
+  .lot-card h2{font-size:15px}
+  .lot-card .add-batch{padding:7px}
+  .lot-card .field{grid-template-columns:38% minmax(0,1fr)}
+}
+.cert-list .list-row{gap:9px;padding:14px 0}
+.cert-list .list-row small{margin-top:3px}
+.cert-list .list-row .arrow{margin-left:-5px}
+.cert-hint{font-size:13px;line-height:1.7;color:#63766d;padding:15px 0}
+#app[data-page=shield] .section-head{margin-bottom:11px}
+#app[data-page=shield] .add-batch{background:white;min-height:36px;padding-inline:12px}
+#app[data-page=shield] .section-head:first-child .add-batch{background:var(--green);color:white}
+.field.cert-scope{display:block}
+.scope-line{display:flex;align-items:center;gap:6px;width:100%;min-height:42px;color:#46544f}
+.scope-line b{margin-left:auto;color:var(--green);font-size:14px;font-weight:550}
+.scope-chips{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:8px}
+.scope-chips span{padding:4px 9px;font-size:13px;color:#086a4d;background:var(--mint);border-radius:6px}
+.scope-options .lot-option{min-height:49px}
+.cert-option span,.ref-item div{min-width:0;flex:1;overflow-wrap:anywhere}
+.cert-choice{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.cert-choice .lot-option,.cert-choice .list-row{flex:1;min-width:0;border-top:0}
+.cert-choice>.text-btn{flex:none;min-width:44px;min-height:44px;font-size:13px}
+.cert-option:has(input:disabled){opacity:.65}
+.field-hint{padding-bottom:4px}
+.refs-panel h2{font-size:16px}
+.ref-item{display:flex;align-items:center;gap:12px;padding:12px 0 3px;margin-top:9px;border-top:1px solid var(--line);font-size:14px}
+.ref-item small{display:block;margin-top:3px}
+.ref-item b{font-weight:550}
+.ref-item button{font-size:13px}
+.ref-item [data-act=drop-cert]{color:var(--danger)}
+.upload-current{min-width:0}
+.ref-item [data-act=clear-file]{color:var(--danger)}
+.lot-footer.toolbar .button{min-width:0;flex:1;width:auto}
+.cert-list .grow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:365px){
+  .cert-list{padding-inline:12px}
+  .cert-list .list-row{gap:7px}
+  .cert-list .tile-icon{width:31px;height:33px}
+  .cert-list .list-row b{font-size:14px}
+}
+/* Production: checklist, single operation and final review */
+.task-progress{padding:16px 17px 17px;margin-bottom:14px;background:linear-gradient(105deg,#e1f5eb,#f4fbf7);border:1px solid #d4ecdf;color:var(--dark)}
+.task-progress h2{font-size:18px}
+.task-progress span{font-size:13px;color:#347159}
+.task-progress .between+.between{margin:10px 0 7px}
+.task-progress b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--green)}
+.task-progress small{color:#496d5f}
+.task-progress progress{appearance:none;display:block;width:100%;height:6px;border:0;border-radius:9px;overflow:hidden;background:#ccE7da;accent-color:var(--green)}
+.task-progress progress::-webkit-progress-bar{background:#cce7da}
+.task-progress progress::-webkit-progress-value{background:var(--green);border-radius:9px}
+.step-list{padding:0 15px}
+.task-row{width:100%;display:flex;align-items:center;text-align:left;min-height:55px;gap:10px;padding:10px 0}
+.task-row+.task-row{border-top:1px solid var(--line)}
+.task-row>span:first-of-type{flex:1;min-width:0}
+.task-row b{font-size:15px;font-weight:550}
+.task-row small{font-size:12px}
+.task-row span small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:2px}
+.task-row>small{flex:none}
+.task-row>.arrow{margin-left:-6px}
+.task-row.complete>small{color:var(--green)}
+.task-row.partial>small{color:#a76618}
+.step-context{margin:0 3px 13px;gap:12px}
+.step-context small{display:block;margin-top:2px}
+.step-context button{flex:none}
+.step-fields{scroll-margin-top:calc(62px + var(--top))}
+.step-fields .between{padding:12px 0}
+.step-fields .between h2{padding:0}
+.step-fields h2 small{margin-left:4px}
+.step-fields .between button{min-height:36px}
+.record-strip{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;position:relative;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.record-strip button{flex:none;max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;color:#52635b;background:#f2f5f4;border-radius:8px;font-size:14px}
+.record-strip [aria-pressed=true]{color:#006f49;background:#dff5e9;font-weight:600}
+.discard-task{display:block;margin:12px auto 6px;min-height:42px;color:var(--danger)}
+.review-part{border-radius:15px;background:white;margin-bottom:12px;padding-bottom:1px;overflow:hidden}
+.review-part>section,.review-part>details{margin:0}
+.review-part>button{display:block;border-top:1px solid var(--line);margin:0 16px;width:calc(100% - 32px);text-align:right;padding:10px 0}
+.review-part .group-body{padding-bottom:0}
+.review-part .lot-line{margin-bottom:2px}
+.review-part .field{min-height:43px}
+@media(max-width:365px){
+ .step-list{padding-inline:11px}
+ .task-row{gap:8px}
+ .task-row b{font-size:14px}
+ .step-fields .add-batch{padding-inline:8px}
+ .actions .button{padding-inline:8px;font-size:14px}
+}
+.employee-toolbar{display:flex;gap:8px;margin-bottom:12px}
+.employee-toolbar .search-wrap{flex:1;min-width:0}
+.employee-toolbar select{min-height:44px;flex:none;max-width:34%;padding:0 7px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.employee-notice{padding:11px 13px;margin-bottom:12px;border-radius:10px;background:#fdf3e1;color:#754822;font-size:13px}
+.radio-options{display:flex;justify-content:flex-end;gap:14px}
+.radio-options label{display:flex;align-items:center;gap:5px;min-height:44px;color:var(--ink);cursor:pointer}
+.field .radio-options input[type=radio]{width:17px;min-height:17px;margin:0;flex:none;accent-color:var(--green);outline:revert}
+.disabled-employee{color:#53635c;background:#eef0ef}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dialogs"></div>
+<div role="status" id="toast"></div>
+<script>
+const source = {
+  "receive": [
+    [
+      "供应商名称",
+      "supplier",
+      true,
+      null
+    ],
+    [
+      "生产商名称",
+      "supplier",
+      true,
+      null
+    ],
+    [
+      "原料名称",
+      "material",
+      true,
+      null
+    ],
+    [
+      "产地信息",
+      "text",
+      true,
+      null
+    ],
+    [
+      "生产日期",
+      "date",
+      true,
+      null
+    ],
+    [
+      "产品标签（溯源系统的展示面）",
+      "file",
+      false,
+      null
+    ],
+    [
+      "保质日期",
+      "date",
+      true,
+      null
+    ],
+    [
+      "验收数量",
+      "text",
+      true,
+      null
+    ],
+    [
+      "到货温度",
+      "text",
+      true,
+      null
+    ],
+    [
+      "验收结果",
+      "select",
+      true,
+      [
+        "合格",
+        "不合格"
+      ]
+    ],
+    [
+      "收货时间",
+      "datetime-local",
+      true,
+      null
+    ]
+  ],
+  "qualification": [
+    [
+      "营业执照",
+      "file",
+      true,
+      null
+    ],
+    [
+      "产地证明",
+      "file",
+      true,
+      null
+    ],
+    [
+      "检测报告(外检/批检/检疫按品类)",
+      "file",
+      true,
+      null
+    ],
+    [
+      "供货证明/承诺函",
+      "file",
+      true,
+      null
+    ]
+  ],
+  "senses": [
+    [
+      "感官检测结果",
+      "select",
+      true,
+      [
+        "合格",
+        "不合格"
+      ]
+    ],
+    [
+      "快检结果(如农残抑制率)",
+      "text",
+      true,
+      null
+    ]
+  ],
+  "check": {
+    "title": "检测记录",
+    "fields": [
+      [
+        "检测项",
+        "text",
+        true,
+        null
+      ],
+      [
+        "检测限值",
+        "text",
+        true,
+        null
+      ],
+      [
+        "检测数值",
+        "text",
+        true,
+        null
+      ],
+      [
+        "判定结果",
+        "select",
+        true,
+        [
+          "合格",
+          "不合格"
+        ]
+      ],
+      [
+        "检验人",
+        "text",
+        true,
+        null
+      ],
+      [
+        "复核人",
+        "text",
+        true,
+        null
+      ],
+      [
+        "检验日期",
+        "date",
+        true,
+        null
+      ]
+    ],
+    "meta": [],
+    "required": true
+  },
+  "process": [
+    [
+      "成品名称",
+      "product",
+      true,
+      null
+    ],
+    [
+      "生产数量",
+      "text",
+      true,
+      null
+    ],
+    [
+      "生产日期",
+      "date",
+      true,
+      null
+    ]
+  ],
+  "common": [
+    {
+      "title": "投料记录",
+      "fields": [
+        [
+          "原料名称",
+          "material",
+          true,
+          null
+        ],
+        [
+          "原料供应商名称",
+          "text",
+          true,
+          null
+        ],
+        [
+          "原料生产日期",
+          "date",
+          true,
+          null
+        ],
+        [
+          "用量",
+          "text",
+          true,
+          null
+        ],
+        [
+          "投料时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "在线视频/图片",
+          "evidence",
+          true,
+          null
+        ]
+      ],
+      "meta": [
+        [
+          "本段开始时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "本段结束时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "阶段结论判断",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ]
+      ],
+      "required": true
+    },
+    {
+      "title": "添加剂使用记录",
+      "fields": [
+        [
+          "添加剂名称",
+          "text",
+          true,
+          null
+        ],
+        [
+          "添加剂供应商名称",
+          "text",
+          true,
+          null
+        ],
+        [
+          "使用量",
+          "text",
+          true,
+          null
+        ],
+        [
+          "配置人",
+          "text",
+          true,
+          null
+        ],
+        [
+          "复核人",
+          "text",
+          true,
+          null
+        ],
+        [
+          "配置日期",
+          "date",
+          true,
+          null
+        ],
+        [
+          "在线视频/图片",
+          "evidence",
+          true,
+          null
+        ]
+      ],
+      "meta": [
+        [
+          "本段开始时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "本段结束时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "阶段结论判断",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ]
+      ],
+      "required": false
+    },
+    {
+      "title": "工序过程记录",
+      "fields": [
+        [
+          "工序名称",
+          "text",
+          true,
+          null
+        ],
+        [
+          "作业开始时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "作业结束时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "关键参数控制要求-原始表单/图片",
+          "evidence",
+          true,
+          null
+        ],
+        [
+          "在线视频/图片",
+          "evidence",
+          true,
+          null
+        ],
+        [
+          "生产数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "加工段结论",
+          "text",
+          true,
+          null
+        ]
+      ],
+      "meta": [
+        [
+          "本段开始时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "本段结束时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "阶段结论判断",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ]
+      ],
+      "required": true
+    },
+    {
+      "title": "不合格品处理记录",
+      "fields": [
+        [
+          "不合格品名称及批次号",
+          "text",
+          true,
+          null
+        ],
+        [
+          "数量",
+          "text",
+          true,
+          null
+        ],
+        [
+          "不合格原因",
+          "text",
+          true,
+          null
+        ],
+        [
+          "处理方式",
+          "text",
+          true,
+          null
+        ],
+        [
+          "处理人",
+          "text",
+          true,
+          null
+        ],
+        [
+          "复核人",
+          "text",
+          true,
+          null
+        ],
+        [
+          "生产数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "处理日期",
+          "date",
+          true,
+          null
+        ]
+      ],
+      "meta": [
+        [
+          "本段开始时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "本段结束时间",
+          "datetime-local",
+          true,
+          null
+        ],
+        [
+          "阶段结论判断",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ]
+      ],
+      "required": false
+    },
+    {
+      "title": "金属检测记录",
+      "fields": [
+        [
+          "金属检测校准记录(CCP)",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ],
+        [
+          "开始时间",
+          "datetime-local",
+          false,
+          null
+        ],
+        [
+          "结束时间",
+          "datetime-local",
+          false,
+          null
+        ],
+        [
+          "检出不合格数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "检测数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "测试记录",
+          "evidence",
+          false,
+          null
+        ]
+      ],
+      "meta": [],
+      "required": true
+    },
+    {
+      "title": "X光检测记录",
+      "fields": [
+        [
+          "X光检测校准记录(CCP)",
+          "select",
+          true,
+          [
+            "合格",
+            "不合格"
+          ]
+        ],
+        [
+          "开始时间",
+          "datetime-local",
+          false,
+          null
+        ],
+        [
+          "结束时间",
+          "datetime-local",
+          false,
+          null
+        ],
+        [
+          "检出不合格数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "检测数量",
+          "text",
+          false,
+          null
+        ],
+        [
+          "测试记录",
+          "evidence",
+          false,
+          null
+        ]
+      ],
+      "meta": [],
+      "required": true
+    },
+    {
+      "title": "包装记录",
+      "fields": [
+        [
+          "包装日期",
+          "date",
+          true,
+          null
+        ],
+        [
+          "带日期的包装照片",
+          "file",
+          true,
+          null
+        ],
+        [
+          "包装规格",
+          "text",
+          true,
+          null
+        ],
+        [
+          "包装数量",
+          "text",
+          true,
+          null
+        ]
+      ],
+      "meta": [],
+      "required": true
+    }
+  ],
+  "supplement": [
+    [
+      "成品生产数量",
+      "number",
+      true,
+      null
+    ],
+    [
+      "损耗数量",
+      "number",
+      true,
+      null
+    ],
+    [
+      "包装数量",
+      "number",
+      true,
+      null
+    ]
+  ],
+  "modules": {
+    "油炸": [
+      {
+        "title": "炸制记录",
+        "fields": [
+          [
+            "炸制温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "炸制时间(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "出锅中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      },
+      {
+        "title": "油脂检测记录",
+        "fields": [
+          [
+            "检测项目",
+            "select",
+            true,
+            [
+              "酸价",
+              "极性组分"
+            ]
+          ],
+          [
+            "检测结果",
+            "text",
+            true,
+            null
+          ]
+        ],
+        "meta": [],
+        "required": true
+      }
+    ],
+    "腌制": [
+      {
+        "title": "腌制记录",
+        "fields": [
+          [
+            "腌制容器/池坛号",
+            "text",
+            true,
+            null
+          ],
+          [
+            "盐度(波美度)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "腌制温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "翻坛/翻池记录",
+            "text",
+            true,
+            null
+          ],
+          [
+            "亚硝酸盐检测",
+            "text",
+            true,
+            null
+          ],
+          [
+            "总酸检测",
+            "text",
+            false,
+            null
+          ],
+          [
+            "二氧化硫检测",
+            "text",
+            false,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "冻品": [
+      {
+        "title": "速冻记录",
+        "fields": [
+          [
+            "速冻方式-单冻/板冻",
+            "text",
+            true,
+            null
+          ],
+          [
+            "速冻设备温度记录",
+            "text",
+            true,
+            null
+          ],
+          [
+            "出料中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "速冻时间",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "杀菌": [
+      {
+        "title": "杀菌记录",
+        "fields": [
+          [
+            "杀菌方式",
+            "text",
+            true,
+            null
+          ],
+          [
+            "杀菌温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "杀菌压力（mpa）（适用于杀菌釜）-选填。",
+            "text",
+            false,
+            null
+          ],
+          [
+            "杀菌时间(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "热分布图三方报告-选填。",
+            "evidence",
+            false,
+            null
+          ],
+          [
+            "F0设计值的验证-选填。",
+            "text",
+            false,
+            null
+          ],
+          [
+            "锅号/批次",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "熟制": [
+      {
+        "title": "熟制记录",
+        "fields": [
+          [
+            "加热方式",
+            "select",
+            true,
+            [
+              "蒸煮",
+              "蒸制",
+              "水煮",
+              "预煮",
+              "卤制",
+              "高压蒸煮",
+              "低温慢煮",
+              "过热蒸汽",
+              "油炸",
+              "烤制",
+              "烘烤",
+              "煎制",
+              "烧制",
+              "焖制",
+              "炖制"
+            ]
+          ],
+          [
+            "设定温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "实测温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "恒温时间(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "出锅时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "炒制": [
+      {
+        "title": "炒制记录",
+        "fields": [
+          [
+            "投料油温(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "炒制温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "炒制时间(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "出锅中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "冷却降温": [
+      {
+        "title": "冷却降温记录",
+        "fields": [
+          [
+            "冷却工序环节",
+            "select",
+            true,
+            [
+              "熟制后",
+              "预煮后",
+              "杀菌后",
+              "蒸煮成型后",
+              "原料预冷"
+            ]
+          ],
+          [
+            "冷却方式",
+            "select",
+            true,
+            [
+              "自然冷却",
+              "流水冷却",
+              "冰水冷却",
+              "风冷",
+              "预冷间",
+              "速冷机",
+              "差压预冷"
+            ]
+          ],
+          [
+            "降温时长(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "实测中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "滚揉静腌": [
+      {
+        "title": "滚揉静腌记录",
+        "fields": [
+          [
+            "滚揉时间(min)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "滚揉料温(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "腌制环境温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "浸泡时间段",
+            "text",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "解冻": [
+      {
+        "title": "解冻记录",
+        "fields": [
+          [
+            "解冻方式",
+            "select",
+            true,
+            [
+              "冷藏解冻",
+              "流水解冻",
+              "常温解冻"
+            ]
+          ],
+          [
+            "解冻环境温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "解冻时长(h)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "解冻后中心温度(℃)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "在线视频/图片",
+            "evidence",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ],
+    "晾晒/培香": [
+      {
+        "title": "晾晒/培香记录",
+        "fields": [
+          [
+            "晾晒场地/区域",
+            "text",
+            true,
+            null
+          ],
+          [
+            "晾晒开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "晾晒结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "翻晒次数",
+            "text",
+            true,
+            null
+          ],
+          [
+            "晾晒前/后重量",
+            "text",
+            true,
+            null
+          ],
+          [
+            "失水率(%)",
+            "text",
+            true,
+            null
+          ],
+          [
+            "生产数量",
+            "text",
+            false,
+            null
+          ],
+          [
+            "防虫防雨措施",
+            "text",
+            true,
+            null
+          ]
+        ],
+        "meta": [
+          [
+            "本段开始时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "本段结束时间",
+            "datetime-local",
+            true,
+            null
+          ],
+          [
+            "阶段结论判断",
+            "select",
+            true,
+            [
+              "合格",
+              "不合格"
+            ]
+          ]
+        ],
+        "required": true
+      }
+    ]
+  },
+  "storage": {
+    "title": "库温记录",
+    "fields": [
+      [
+        "库类型",
+        "select",
+        true,
+        [
+          "冷藏0~4℃",
+          "冷藏0~10℃",
+          "原料库8~12℃",
+          "蛋库10~18℃",
+          "冷冻≤-18℃",
+          "常温库"
+        ]
+      ],
+      [
+        "记录时间",
+        "datetime-local",
+        true,
+        null
+      ],
+      [
+        "库温(℃)",
+        "text",
+        true,
+        null
+      ]
+    ],
+    "meta": [],
+    "required": true
+  },
+  "coldRoom": {
+    "title": "冷库温度记录",
+    "fields": [
+      [
+        "库类型",
+        "select",
+        true,
+        [
+          "冷藏0~4℃",
+          "冷藏0~10℃",
+          "原料库8~12℃",
+          "蛋库10~18℃",
+          "冷冻≤-18℃",
+          "常温库"
+        ]
+      ],
+      [
+        "记录时间",
+        "datetime-local",
+        true,
+        null
+      ],
+      [
+        "库温(℃)",
+        "text",
+        true,
+        null
+      ]
+    ],
+    "meta": [
+      [
+        "本段开始时间",
+        "datetime-local",
+        true,
+        null
+      ],
+      [
+        "本段结束时间",
+        "datetime-local",
+        true,
+        null
+      ],
+      [
+        "阶段结论判断",
+        "select",
+        true,
+        [
+          "合格",
+          "不合格"
+        ]
+      ],
+      [
+        "月台温度（℃）",
+        "text",
+        false,
+        null
+      ]
+    ],
+    "required": true
+  },
+  "outbound": [
+    [
+      "订单号",
+      "text",
+      true,
+      null
+    ],
+    [
+      "出库商品数量",
+      "text",
+      true,
+      null
+    ],
+    [
+      "生产日期",
+      "date",
+      true,
+      null
+    ],
+    [
+      "保质期至",
+      "date",
+      true,
+      null
+    ],
+    [
+      "出库时间",
+      "datetime-local",
+      true,
+      null
+    ]
+  ],
+  "transport": {
+    "title": "运输温度记录",
+    "fields": [
+      [
+        "车辆预冷记录-选填。",
+        "text",
+        false,
+        null
+      ],
+      [
+        "车牌号-选填",
+        "text",
+        false,
+        null
+      ],
+      [
+        "车厢温度记录(℃)",
+        "text",
+        true,
+        null
+      ]
+    ],
+    "meta": [],
+    "required": true
+  },
+  "products": [
+    {
+      "name": "炒制小叶酸菜",
+      "raw": "云南小叶荠菜",
+      "modules": [
+        "腌制",
+        "杀菌"
+      ],
+      "cold": true
+    },
+    {
+      "name": "楠竹笋",
+      "raw": "楠竹笋鲜笋",
+      "modules": [
+        "杀菌"
+      ],
+      "cold": false
+    },
+    {
+      "name": "梅干菜",
+      "raw": "芥菜类原料",
+      "modules": [
+        "腌制"
+      ],
+      "cold": false
+    },
+    {
+      "name": "螺丝椒",
+      "raw": "螺丝椒(基地直采)",
+      "modules": [],
+      "cold": false
+    },
+    {
+      "name": "小米椒",
+      "raw": "小米椒(基地直采)",
+      "modules": [],
+      "cold": false
+    },
+    {
+      "name": "速冻菠萝块",
+      "raw": "菠萝鲜果",
+      "modules": [
+        "冻品"
+      ],
+      "cold": true
+    },
+    {
+      "name": "草鱼块",
+      "raw": "活鱼/冰鲜鱼",
+      "modules": [
+        "腌制",
+        "冻品"
+      ],
+      "cold": true
+    },
+    {
+      "name": "葱油鸡",
+      "raw": "白条鸡/分割鸡",
+      "modules": [
+        "冻品",
+        "杀菌"
+      ],
+      "cold": true
+    },
+    {
+      "name": "鸡蛋干",
+      "raw": "鲜鸡蛋",
+      "modules": [
+        "杀菌"
+      ],
+      "cold": false
+    },
+    {
+      "name": "大米",
+      "raw": "稻谷原粮",
+      "modules": [],
+      "cold": false
+    }
+  ]
+};
+const shapes = {
+  mark:'<path fill="currentColor" stroke="none" d="M5 11c2 2 4 2 6 1l.6-2C12 8 13 7 15 7c-3-3 1-5 2-2 1-3 4-1 2 2l1 2 3 2-3 1-1 3c-1 4-4 5-8 5-5 0-9-4-9-10l4 2-1-5 5 4z"/><circle fill="#008052" stroke="none" cx="16.8" cy="9.8" r="1"/><path d="M8 15q3 2 5 0" stroke="#008052" stroke-width="1.4"/>',
+  building:'<path d="M3 21h18M5 21V4h10v17m0-12h4v12M8 8h1m2 0h1m-4 4h1m2 0h1M9 21v-5h3v5"/>',
+  plus:'<path d="M5 12h14M12 5v14"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  document:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+  camera:'<path d="M3 9q0-2 2-2h3l2-3h4l2 3h3q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
+  search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>',
+  work:'<path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M3 13h18m-10 0v2h2v-2"/>',
+  shield:'<path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+  data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-6 16-6 16 0v2"/>',
+  receive:'<rect x="4" y="5" width="16" height="17" rx="3" fill="currentColor" fill-opacity=".1"/><rect x="8" y="2" width="8" height="5" rx="2" fill="white"/><path d="m8 14 2.8 2.7L16 11"/>',
+  storage:'<path d="M2 20V8l10-5 10 5v12H2Z" fill="currentColor" fill-opacity=".1"/><path d="M6 20V10h12v10M6 13h12M6 16.5h12"/>',
+  process:'<path d="M3 21V4h5v9l6-4v4l7-4v12Z" fill="currentColor" fill-opacity=".1"/><path d="M7 17h1m3 0h1m3 0h1"/>',
+  box:'<path d="m3 7 9-4.5L21 7v10l-9 4.5L3 17Z" fill="currentColor" fill-opacity=".1"/><path d="m3 7 9 4.5L21 7m-9 4.5v10M7.5 4.8l9 4.5v4"/>',
+  check:'<path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8"/><path d="m5 19 3-5h8l3 5z" fill="currentColor" stroke="none" opacity=".18"/>',
+  truck:'<path d="M3 17V6h11v11M3 17H1m7 0h8m4 0h2v-5l-4-4h-4m1 5h6M1 10h6m-6 3h4"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/>',
+  book:'<path d="M12 5c-3-2-6-2-9-1v15c4-1 6-1 9 1 3-2 5-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>',
+  plot:'<path d="M4 21V7l6-4 4 4 6-4v14l-6 4-4-4-6 4Zm6-18v14m4-10v14"/>',
+  pond:'<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 13c3-4 6 4 9 0s6 4 9 0M3 18c3-4 6 4 9 0s6 4 9 0"/>',
+};
+const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name]||shapes.box}</svg>`;
+const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => {
+  const date = new Date();
+  return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+const F = (label,type='text',need=true,options=null) => [label,type,need,options];
+const navItems=[['work','生产过程'],['shield','资质维护'],['data','主数据'],['user','个人中心']];
+const stages=[
+  ['receive','原料验收','来源与到货检测','receive'],
+  ['rawStorage','原料存储','库位与温度记录','storage'],
+  ['process','生产加工','批次投料与工序','process'],
+  ['productStorage','成品存储','入库与温度记录','box'],
+  ['inspect','成品检测','检验明细与报告','check'],
+  ['outbound','成品出库','出库与运输记录','truck']
+];
+const materialCategories=['蔬菜','禽肉','蛋品','水产','水果','粮食','其他'];
+const materialTemplates=materialCategories.map(category=>category+'原料模板');
+const masters = {
+  plots: {label:'地块',icon:'plot',title:'地块名称', fields:[F('地块编号'),F('地块名称'),F('基地名称'),F('产地地址')]},
+  ponds: {label:'塘号',icon:'pond',title:'塘号名称', fields:[F('塘号'),F('塘号名称'),F('养殖基地'),F('产地地址')]},
+  materials:{label:'原料',icon:'box',title:'原料名称',fields:[F('原料编码'),F('原料名称'),F('原料模板','select',true,materialTemplates),F('原料类别','select',true,materialCategories),F('规格', 'text',false),F('单位'),F('默认上游供应商','supplier',false),F('默认地块','plot',false),F('默认塘号','pond',false)]},
+  suppliers:{label:'上游供应商',icon:'process',title:'供应商名称',fields:[F('供应商编码'),F('供应商名称'),F('统一社会信用代码', 'text',false),F('地址'),F('联系人', 'text',false),F('联系电话', 'tel',false),F('营业执照','file'),F('资质有效期','date',false),F('其他资质','file',false)]}
+};
+const profiles=[
+  ['腌制蔬菜','蔬菜'],['竹笋加工','蔬菜'],['干制蔬菜','蔬菜'],['基地直采蔬菜','蔬菜'],
+  ['基地直采蔬菜','蔬菜'],['速冻水果','水果'],['水产加工','水产'],['禽肉加工','禽肉'],
+  ['蛋制品','蛋品'],['粮食加工','粮食']
+];
+const documents={
+  '生产许可证':'成品','成品型式检验报告':'成品','基地或产地证明':'原料',
+  '水产养殖或产地证明':'原料','产品标签':'成品','成品工艺说明':'成品'
+};
+const guide = `<article class="surface article"><p class="muted">中台发布 · V1.0</p>
+  <h2>提交前先核对主数据</h2><p>维护原料、上游供应商和适用的地块或塘号。验收时从已维护的信息中选择来源，并核对原料批次和来源凭证。</p>
+  <h2>维护和引用资质</h2><p>在「资质维护」中选择预设资质，或新增自定义长期资质。预设资质按已配置的范围使用。自定义资质选择「原料」或「成品」，再勾选适用对象并上传附件。</p>
+  <p>采集时点「引用资质」，可先预览附件，再勾选本次需要的有效资料。批次检验仍需填写本批次的结果及凭证。</p>
+  <h2>多个成品批次一起采集</h2><ol><li>原料采集先选原料，再登记验收或存储。</li><li>选择成品和环节，新增记录。在「选择批次」中勾选同一次作业涉及的批次，也可新建批次。</li><li>逐批核对生产日期、数量或判定，再填写共用的工序、温度、检测或运输记录。投料时选择已验收合格的原料批次。</li><li>检测明细和运输记录可选全部批次或指定一个批次。共用工序或检验报告不同时请分单登记。</li></ol>
+  <h2>按工序填写生产加工</h2><p>在填写清单中点选工序。每道工序可单独填写，投料等明细可添加多条，在名称标签间切换。点击「暂存并返回」保存当前进度，或点击「保存并继续」进入下一项。选填项可留空，已添加的记录应填写完整。全部完成后进入整单全览，核对后确认提交。</p>
+  <h2>草稿与提交</h2><p>现场未填完可暂存草稿。复核批次、时间、检测结论和附件后再提交。</p></article>`;
+const rawStage = id => id==='receive'||id==='rawStorage';
+const key='lxj-supplier-demo-v1';
+const accountPhone='13800001234', localCode='123456';
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+const archived = name => ({name,archive:true});
+const defaultData = () => {
+  const products=source.products.map((product,i)=>({
+    id:'M'+i,'原料编码':'YL-'+String(1001+i),'原料名称':product.raw,'原料类别':profiles[i][1],'单位':'kg','默认上游供应商':'S1'
+  }));
+  return {version:2,session:false,product:0,
+    lots:[{id:'B0',product:0,code:'CP-20261210-001',date:'2026-12-10'}],
+    master:{materials:products,plots:[{id:'P1','地块编号':'DK-001','地块名称':'青禾基地一号地块','基地名称':'青禾种植基地','产地地址':'云南省玉溪市'}],
+      ponds:[{id:'T1','塘号':'TH-006','塘号名称':'六号养殖塘','养殖基地':'清水养殖基地','产地地址':'安徽省合肥市'}],
+      suppliers:[{id:'S1','供应商编码':'GYS-001','供应商名称':'青禾农业','地址':'云南省玉溪市','营业执照':archived('营业执照.pdf'),'资质有效期':'2030-12-31'}]},
+    cert:[
+      {id:'C1',product:0,type:'生产许可证','签发机构':'属地市场监督管理局','证件或报告编号':'SC-202601-001','签发日期':'2026-01-01','有效期至':'2030-12-31','附件':archived('生产许可证.pdf')},
+      {id:'C2',product:0,type:'成品型式检验报告','签发机构':'质量检测中心','证件或报告编号':'JC-202611-018','签发日期':'2026-11-01','有效期至':'2027-11-01','附件':archived('型式检验报告.pdf')}
+    ],
+    records:[
+      {id:'R1',stage:'receive',status:'done',v:{'原料批次':'YL-20261210-001','供应商名称':'S1','生产商名称':'S1','原料名称':'M0','产地信息':'青禾基地一号地块','来源地块':'P1','生产日期':'2026-12-09','保质日期':'2026-12-17','验收数量':'300 kg','到货温度':'4℃','验收结果':'合格','收货时间':'2026-12-10T07:20','感官检测结果':'合格','快检结果(如农残抑制率)':'符合验收要求','营业执照':{ref:'S1',name:'营业执照.pdf',archive:true}},groups:{}},
+      {id:'R2',stage:'rawStorage',status:'done',v:{'验收批次':'R1','库房':'原料冷藏库','库位':'A-06','入库数量':'300','入库时间':'2026-12-10T07:40'},groups:{'库温记录':{rows:[{'库类型':'冷藏0~4℃','记录时间':'2026-12-10T07:45','库温(℃)':'3.5'}],meta:{}}}},
+      {id:'R3',stage:'process',product:0,lot:'B0',status:'draft',v:{'成品名称':'炒制小叶酸菜','成品批次':'CP-20261210-001','生产日期':'2026-12-10','生产数量':'270 kg'},groups:{}}
+    ]};
+};
+function readData(){
+  try{
+    const value=JSON.parse(localStorage.getItem(key));
+    if(!value?.lots)return defaultData();
+    if(!value.version||value.version<2){
+      const defaults=defaultData();
+      for(const type of ['plots','ponds','suppliers']){
+        const seed=defaults.master[type][0];
+        const row=value.master[type].find(item=>item.id===seed.id);
+        if(!row)continue;
+        for(const field of Object.keys(row)){
+          if(typeof row[field]==='string'&&row[field].includes('示范')&&seed[field])row[field]=seed[field];
+        }
+        if(row['营业执照']?.sample)row['营业执照']=seed['营业执照'];
+      }
+      for(const doc of value.cert){
+        const seed=defaults.cert.find(item=>item.id===doc.id);
+        if(!seed||!doc['附件']?.sample)continue;
+        doc['附件']=seed['附件'];
+        if(doc['证件或报告编号'].includes('DEMO'))doc['证件或报告编号']=seed['证件或报告编号'];
+        if(doc['签发机构'].includes('示例'))doc['签发机构']=seed['签发机构'];
+      }
+      for(const rec of value.records.filter(item=>rawStage(item.stage))){
+        delete rec.product;
+        delete rec.lot;
+        delete rec.v['成品名称'];
+        delete rec.v['成品批次'];
+        if(rec.id==='R1'&&rec.v['营业执照']?.sample)rec.v['营业执照']=defaults.records[0].v['营业执照'];
+        if(rec.id==='R1'&&rec.v['快检结果(如农残抑制率)']==='样例结果')rec.v['快检结果(如农残抑制率)']='符合验收要求';
+      }
+      value.version=2;
+      try{localStorage.setItem(key,JSON.stringify(value));}catch{}
+    }
+    return value;
+  }catch{return defaultData();}
+}
+let db=readData();
+upgradeRecords(db);
+let screen={name:db.session?'work':'login'};
+let form=null, challenge=null, resendTimer, toastTimer;
+const app=document.querySelector('#app');
+const dialogs=document.querySelector('#dialogs');
+const button=(text,act,cls='button',data='')=>`<button type="button" class="${cls}" data-act="${act}" ${data}>${text}</button>`;
+const brand=()=>`<div class="brand"><i class="logo">${icon('mark')}</i><b>老乡鸡</b><span>供应商采集</span></div>`;
+const arrow=()=>`<span class="arrow">${icon('arrow')}</span>`;
+const entry=(title,sub,act,data='',side='',symbol='')=>button(
+  `${symbol?`<i class="tile-icon ${symbol}">${icon(symbol)}</i>`:''}<span class="grow"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${side}${arrow()}`,
+  act,'surface list-row',data);
+const badge=(text,cls='')=>`<span class="badge ${cls}">${text}</span>`;
+const isValidDoc = doc => Boolean(doc['附件'] && (doc.custom || (doc['签发日期']<=today() && (!doc['有效期至']||doc['有效期至']>=today()))));
+const productLots = () => db.lots.filter(lot=>lot.product===db.product);
+const batchRows = model => model.groups?.['成品批次']?.rows||[];
+const productName = () => source.products[db.product].name;
+const rootTab = name => navItems.some(([page])=>page===name);
+function persist(){
+  try{localStorage.setItem(key,JSON.stringify(db));return true;}
+  catch{notice('浏览器存储不可用，记录仅在本次打开期间保留');return false;}
+}
+function notice(message){
+  const toast=document.querySelector('#toast');
+  toast.textContent=message;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.textContent='',3200);
+}
+function go(name, extra={}){
+  screen={name,...extra};
+  render();
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(processing()&&(form.step||form.review)){processPage();return;}
+  if(processing()&&form.dirty){
+    openDialog('保存当前进度？',`<div class="toolbar">${button('放弃修改','leave','button danger wide')}${button('保存草稿','save-exit','button primary wide')}</div>`);return;
+  }
+  if(form?.dirty){confirmDialog('放弃未保存的修改？','放弃修改','leave');return;}
+  if(form){const back=form.back;form=null;go(back.name,back);return;}
+  const back={stage:'work',masterList:'data',employees:'user',guide:screen.origin||'user',detail:screen.back?.name}[screen.name]||'work';
+  go(back,screen.name==='detail'?screen.back:{});
+}
+function openDialog(title,html,overlay=false){
+  const headingId=overlay?'preview-title':'dialog-title';
+  const markup=`<dialog aria-labelledby="${headingId}"><div class="dialog-head"><h2 id="${headingId}">${esc(title)}</h2><button data-act="close" aria-label="关闭弹窗">×</button></div><div class="dialog-body">${html}</div></dialog>`;
+  if(overlay)dialogs.insertAdjacentHTML('beforeend',markup);
+  else dialogs.innerHTML=markup;
+  const dialog=dialogs.lastElementChild;
+  if(overlay)dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.showModal();
+  return dialog;
+}
+function closeDialog(){
+  const dialog=dialogs.querySelector('dialog[open]:last-child');
+  dialog?.close();
+  if(dialog?.getAttribute('aria-labelledby')==='preview-title')dialog.remove();
+}
+function confirmDialog(title,label,act){
+  openDialog(title,`<div class="toolbar">${button('取消','close','button outline wide')}${button(label,act,'button danger wide')}</div>`);
+}
+function landscape(){
+  return `<svg class="landscape" aria-hidden="true" viewBox="0 0 400 154" preserveAspectRatio="xMaxYMax slice">
+    <defs>
+      <linearGradient id="sky" x2=".88" y2=".65">
+        <stop stop-color="#e5f7ee"/><stop offset="1" stop-color="#d7f3ea"/>
+      </linearGradient>
+      <linearGradient id="haze"><stop stop-color="#e5f7ee"/><stop offset=".38" stop-color="#e5f7ee" stop-opacity=".92"/><stop offset=".73" stop-color="#e5f7ee" stop-opacity="0"/></linearGradient>
+      <g id="tree">
+        <path d="M-1 0v-18" stroke="#44876d" stroke-width="2"/>
+        <path fill="#65ae8b" d="M1-32c-5 0-9 15-8 20 2 7 13 7 14 0 1-5-2-20-6-20"/>
+        <path fill="#388568" d="M1-32c5 4 7 18 5 22-1 2-3 3-6 3z"/>
+      </g>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h400v154H0z"/>
+    <circle cx="331" cy="74" r="18" fill="#fff8cf"/>
+    <g fill="#fff" opacity=".8">
+      <path d="M210 75c1-4 4-6 10-5 4-13 21-12 24-2 6-2 11 1 13 7z"/>
+      <path d="M348 57c2-3 5-5 11-4 3-7 14-7 17 1 4 0 6 1 8 3z"/>
+    </g>
+    <g fill="none" stroke="#649c8b" stroke-width="1.4" stroke-linecap="round"><path d="M275 59q4 0 6 3 1-4 6-5m-30 9q3 0 5 2 1-3 4-4"/></g>
+    <path fill="#b3e3d3" d="M102 115q30-31 63-22l18 7 55-19q13-4 34 7l28 10q38-16 53-14c16 2 20-14 47-14v84H98z"/>
+    <path fill="#94d4b5" d="M88 117q95-30 167-11c30 3 50-8 72-10 27-3 51-1 73-14v72H88z"/>
+    <path fill="#73b99a" d="M244 119q68-4 101-13c24-6 37-13 55-11v59H244z"/>
+    <use href="#tree" transform="translate(350 111) scale(.79)"/><use href="#tree" transform="translate(366 107) scale(1.07)"/><use href="#tree" transform="translate(377 105) scale(.64)"/>
+    <path fill="#fffef4" d="M299 109V93l14-11 13 12v15z"/><path fill="#dbeddd" d="M326 93h22v16h-22z"/>
+    <path fill="#2c8065" d="m295 95 17-15h25l15 15h-27l-13-11-13 11z"/>
+    <path fill="#6baf91" d="M308 109V98h8v11m16-12h4v5h-4zm8 0h4v5h-4z"/>
+    <path fill="#439572" d="M310 91h4v4h-4z"/>
+    <use href="#tree" transform="translate(289 114) scale(.68)"/><use href="#tree" transform="translate(279 115) scale(.53)"/>
+    <path fill="#c3e6a5" d="M113 133q53-44 132-26c61 14 106-8 155-2v49H113z"/>
+    <path fill="#8fc58b" d="M140 116c97-36 149 18 260 6v32H140z"/>
+    <path fill="#fdfce4" d="M331 106c-13 9-60 8-50 19s61 15 37 29h-37c36-12-10-17-11-28-2-11 48-12 61-20"/>
+    <path fill="#65b184" d="M194 154q67-37 206-42v42z"/>
+    <path d="M243 154q68-31 157-42m-117 42q44-22 117-38m-75 38q30-17 75-30m-41 30q14-9 41-20" stroke="#98d099" stroke-width="5" fill="none"/>
+    <path fill="#e2f5ee" d="M0 147q109-40 242 7H0z"/>
+    <path fill="url(#haze)" d="M0 0h400v154H0z"/>
+  </svg>`;
+}
+function headerBar(title){
+  if(screen.name==='work')return `<header class="masthead">${landscape()}
+    <div class="topline">${brand()}${button(icon('book')+'采集规范','guide','guide-action')}</div>
+    <div class="welcome"><h1>采集工作台</h1><p>${icon('building')}禾源食品</p></div></header>`;
+  const root=rootTab(screen.name);
+  return `<header class="bar">${root?'':button(icon('back'),'back','icon-btn','aria-label="返回"')}
+      <h1>${esc(title)}</h1></header>`;
+}
+function bottom(){
+  return `<nav class="nav" aria-label="底部导航">${navItems.map(([id,label])=>button(`<i>${icon(id)}</i>${label}`,'nav','',`data-id="${id}" ${screen.name===id?'aria-current="page"':''}`)).join('')}</nav>`;
+}
+function heading(title,tail=''){return `<div class="section-head"><h2>${title}</h2>${tail}</div>`;}
+function login(){
+  return `<main class="login"><div class="login-top">${landscape()}${brand()}</div>
+  <form id="login-form" class="auth"><h1>手机号登录</h1><p class="muted">请使用中台已开通的手机号</p>
+    <label class="login-field">${icon('phone')}<input aria-label="手机号" id="phone" type="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" autocomplete="tel" required placeholder="请输入手机号"></label>
+    <div class="login-field">${icon('lock')}<input aria-label="短信验证码" id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" required placeholder="请输入验证码">${button('获取验证码','send-code','text-btn','id="send" aria-describedby="code-status"')}</div>
+    <p id="code-status" class="muted" role="status" hidden></p><p class="bad" id="login-error" hidden></p><button class="button primary wide">登录</button>
+  </form></main>`;
+}
+function recordsFor(stage){
+  return db.records.filter(row=>{
+    if(row.stage!==stage)return false;
+    if(!rawStage(stage))return row.product===db.product;
+    if(!db.material)return false;
+    return row.v['原料名称']===db.material||(row.status==='draft'&&!row.v['原料名称']);
+  });
+}
+function materialPickerResults(term=''){
+  const query=term.trim().toLowerCase();
+  return db.master.materials.filter(item=>[item['原料名称'],item['原料编码']].some(value=>String(value).toLowerCase().includes(query)))
+    .map(item=>entry(item['原料名称'],item['原料编码'],'material',`data-id="${esc(item.id)}"`,item.id===db.material?badge('当前'):''))
+    .join('')||'<p class="empty">暂无匹配的原料</p>';
+}
+function openMaterialPicker(){
+  openDialog('选择原料',`<label class="search-wrap lot-search">${icon('search')}<input id="material-search" class="search" type="search" aria-label="搜索原料" placeholder="搜索原料名称或编码"></label>
+    <div id="material-results">${materialPickerResults()}</div>`);
+}
+function stageLinks(raw){
+  return `<div class="${raw?'raw-grid':'process-list'}">${stages.filter(([id])=>rawStage(id)===raw).map(([id,label,,symbol])=>{
+    const rows=recordsFor(id);
+    const drafts=rows.filter(row=>row.status==='draft').length;
+    const done=rows.length-drafts;
+    let state=done?badge('已提交 '+done+' 条'):'<small>待采集</small>';
+    if(drafts)state=badge(drafts+' 条草稿','draft');
+
+    return button(`<i class="tile-icon ${symbol}">${icon(symbol)}</i><b>${label}</b>${state}${arrow()}`,'stage','stage-link',`data-id="${id}" ${raw&&!db.material?'disabled':''}`);
+  }).join('')}</div>`;
+}
+function productPicker(){
+  return button(`<span>成品名称</span><b>${esc(productName())}</b>${icon('down')}`,'choose-product','picker');
+}
+function work(){
+  const add=button(icon('plus')+'新建批次','new-batch','add-batch');
+  const material=db.master.materials.find(row=>row.id===db.material);
+  const rawPicker=button(`<span>原料名称</span><b>${esc(material?.['原料名称']||'请选择原料')}</b>${icon('down')}`,'choose-material','picker');
+  return `<section class="surface raw-area">${heading('原料采集')}<div class="pickers material-picker">${rawPicker}</div>${stageLinks(true)}</section>
+    <section class="surface goods-area">${heading('成品采集',add)}
+      <div class="pickers">${productPicker()}</div>
+      ${stageLinks(false)}
+    </section>`;
+}
+function certOptions(scope){
+  return scope==='原料'?optionPairs('material'):source.products.map((item,index)=>[index,item.name]);
+}
+function certObjectIds(doc){
+  return doc.scope==='原料'?doc.materials:doc.products;
+}
+function eligible(doc){
+  const scope=form.raw?'原料':'成品';
+  const id=form.raw?form.values['原料名称']:db.product;
+  return doc.scope===scope&&certObjectIds(doc).includes(id)&&isValidDoc(doc);
+}
+function certDuration(doc){
+  return doc['有效期至']?'有效期至 '+doc['有效期至']:'长期有效';
+}
+function certStatus(doc){
+  if(doc['签发日期']>today())return badge('未生效','draft');
+  if(!doc['附件'])return badge('待上传','draft');
+  return isValidDoc(doc)?badge('有效'):badge('已过期','expired');
+}
+function certRow(doc){
+  const options=certOptions(doc.scope);
+  const names=options.filter(([id])=>certObjectIds(doc).includes(id)).map(([,name])=>name);
+  const range=names.length>2?names.slice(0,2).join('、')+'等 '+names.length+' 项':names.join('、');
+  const summary=range?'适用'+doc.scope+' · '+range:'待选'+doc.scope;
+  return button(`<i class="tile-icon document">${icon('document')}</i><span class="grow"><b>${esc(doc.type)}</b>
+    <small>${esc(summary)}</small><small>${esc(doc['证件或报告编号']||doc['附件']?.name)}</small><small>${esc(certDuration(doc))}</small></span>${certStatus(doc)}${arrow()}`,
+    'edit-cert','surface list-row',`data-id="${esc(doc.id)}"`);
+}
+function credentials(){
+  const custom=db.cert.filter(doc=>doc.custom).slice().reverse();
+  const preset=Object.keys(documents).map(type=>{
+    const rows=db.cert.filter(doc=>!doc.custom&&doc.type===type);
+    return rows.length?rows.map(certRow).join(''):entry(type,'适用'+documents[type],'cert',`data-id="${esc(type)}"`,badge('待维护','draft'),'document');
+  }).join('');
+  return `${heading('自定义资质',button(icon('plus')+'新增长期资质','new-custom','add-batch'))}
+    <div class="flat-list cert-list">${custom.length?custom.map(certRow).join(''):'<p class="cert-hint">可为多个原料或多个成品关联同一份资质。</p>'}</div>
+    ${heading('预设资质',button(icon('plus')+'新增证件','new-preset','add-batch'))}
+    <div class="flat-list cert-list">${preset}</div>`;
+}
+function startCert(type,doc){
+  const custom=doc?doc.custom:!type;
+  const values=doc?structuredClone(doc):{};
+  values['资质名称']=type||'';
+  values['适用范围']=doc?.scope||documents[type]||'';
+  values['适用对象']=doc?certObjectIds(doc).slice():[];
+  const fields=[F('资质名称',custom?'text':'derived'),
+    F('适用范围',custom?'select':'derived',true,['原料','成品']),F('适用对象','certScope')];
+  if(custom)fields.push(F('有效期限','derived',false));
+  else fields.push(F('证件或报告编号'),F('签发机构'),F('签发日期','date'),F('有效期至','date',false));
+  if(custom)values['有效期限']='长期有效';
+  fields.push(F('附件','file'),F('备注','textarea',false));
+  formPage({kind:'cert',title:(doc?'编辑':'新增')+(custom?'长期资质':'预设资质'),id:doc?.id,custom,fields,values});
+}
+function certScopeHTML(indices){
+  const scope=form.values['适用范围'];
+  if(!scope)return '';
+  const names=certOptions(scope).filter(([id])=>indices.includes(id)).map(([,name])=>name);
+  return `<div class="field cert-scope">
+    ${button(`<span>适用${scope}<em aria-label="必填">*</em></span><b>${names.length?'已选 '+names.length+' 项':'请选择（可多选）'}</b>${arrow()}`,'choose-scope','scope-line','data-name="适用对象"')}
+    ${names.length?`<div class="scope-chips">${names.map(name=>`<span>${esc(name)}</span>`).join('')}</div>`:''}</div>`;
+}
+function openScope(){
+  const scope=form.values['适用范围'];
+  const ids=form.values['适用对象'];
+  const options=certOptions(scope);
+  openDialog('选择适用'+scope,`<div class="scope-options">${options.map(([id,name])=>`<label class="lot-option"><input type="checkbox" value="${esc(id)}" ${ids.includes(id)?'checked':''}><span>${esc(name)}</span></label>`).join('')||'<p class="empty">请先在主数据中新增原料。</p>'}</div>
+    <div class="between lot-footer"><label><input type="checkbox" id="scope-all">全选</label>${button('确定','save-scope','button primary')}</div>`);
+  updateScope();
+}
+function updateScope(){
+  const checks=dialogs.querySelectorAll('.scope-options input');
+  const count=dialogs.querySelectorAll('.scope-options :checked').length;
+  const all=dialogs.querySelector('#scope-all');
+  all.disabled=!checks.length;
+  all.checked=checks.length>0&&count===checks.length;
+  all.indeterminate=count>0&&!all.checked;
+  const save=dialogs.querySelector('[data-act=save-scope]');
+  save.textContent='确定（'+count+'）';
+  save.disabled=!count;
+}
+function saveScope(){
+  const scope=form.values['适用范围'];
+  const selected=Array.from(dialogs.querySelectorAll('.scope-options :checked'),el=>scope==='原料'?el.value:Number(el.value));
+  if(!selected.length)return;
+  form.values['适用对象']=selected;form.dirty=true;
+  closeDialog();paintForm();
+}
+const refFields=['生产许可证','成品型式检验报告'];
+function docSnapshot(doc){
+  return {...doc['附件'],ref:doc.id,title:doc.type,number:doc['证件或报告编号']||'',duration:certDuration(doc)};
+}
+function currentRef(file){
+  return db.cert.some(doc=>doc.id===file.ref&&eligible(doc)&&doc['附件'].id===file.id&&doc['附件'].name===file.name&&(!file.title||file.title===doc.type));
+}
+function showCertPicker(){
+  const values=form.values;
+  const selected=new Set([...(values['引用资质']||[]),...refFields.map(name=>values[name])].filter(Boolean).map(f=>f.ref));
+  const options=db.cert.filter(eligible);
+  const name=form.raw?showValue('material',values['原料名称']):productName();
+  openDialog('引用资质',`<p class="intro">${esc(name)} · 可引用 ${options.length} 份</p>
+    ${options.map(doc=>`<div class="cert-choice"><label class="lot-option cert-option"><input type="checkbox" value="${esc(doc.id)}" ${selected.has(doc.id)?'checked disabled':''}>
+      <span><b>${esc(doc.type)}</b><small>${esc(doc['证件或报告编号']||doc['附件'].name)} · ${esc(certDuration(doc))}</small></span>${selected.has(doc.id)?badge('已引用'):''}</label>
+      ${button('预览','preview-cert','text-btn',`data-id="${esc(doc.id)}" aria-label="预览${esc(doc.type)}"`)}</div>`).join('')||
+      '<p class="empty">暂无适用的有效资质，可在「资质维护」中添加。</p>'}
+    ${options.length?`<div class="lot-footer toolbar">${button('取消','close','button outline wide')}${button('确认引用','apply-certs','button primary wide','disabled')}</div>`:''}`);
+}
+function applyCerts(){
+  const values=form.values;
+  const ids=Array.from(dialogs.querySelectorAll('.cert-option input:checked:not(:disabled)'),el=>el.value);
+  const docs=db.cert.filter(doc=>ids.includes(doc.id)&&eligible(doc));
+  if(!docs.length)return;
+  const slots=new Set(form.panels.flatMap(([,fields])=>fields.map(([name])=>name)));
+  for(const doc of docs){
+    if(!doc.custom&&refFields.includes(doc.type)&&slots.has(doc.type)&&!values[doc.type]){
+      values[doc.type]=docSnapshot(doc);
+    }else (values['引用资质']||=[]).push(docSnapshot(doc));
+  }
+  form.dirty=true;closeDialog();paintForm();
+}
+function referenceHTML(model,editable){
+  const files=(model.values['引用资质']||[]).map((file,i)=>({file,attrs:'data-ref-index="'+i+'"',action:'drop-cert',id:i}));
+  for(const key of refFields){
+    const file=model.values[key];
+    if(file?.ref)files.push({file:{...file,title:key},attrs:'data-name="'+key+'"',action:'clear-file',id:key});
+  }
+  if(!editable&&!files.length)return '';
+  const available=editable?db.cert.filter(eligible).length:0;
+  const scope=model.raw?'原料':'成品';
+  return `<section data-section="引用资质" class="surface lot-card refs-panel">
+    <div class="between"><h2>${scope}长期资质</h2>${editable?button(icon('plus')+'引用资质','pick-certs','add-batch'):''}</div>
+    ${files.map(({file,attrs,action,id})=>`<div class="ref-item"><div><b>${esc(file.title)}</b><small>${esc(file.name)}</small>
+      ${editable&&!currentRef(file)?'<small class="bad">该资质已变更或不再适用，请移除后重新选择</small>':''}</div>
+      ${button('查看','preview','text-btn',attrs)}
+      ${editable?button('移除',action,'text-btn',attrs+` data-id="${id}"`):''}</div>`).join('')||
+    `<p class="lot-hint">${available?'当前'+scope+'有 '+available+' 份有效资质可供选择':'暂无适用于该'+scope+'的有效资质'}</p>`}</section>`;
+}
+function dataView(){
+  const section=(title,ids)=>`${heading(title)}<div class="list flat-list">${ids.map(id=>{
+    const item=masters[id];
+    return entry(item.label,'','master-list',`data-id="${id}"`,`<small>${db.master[id].length} 条</small>`,item.icon);
+  }).join('')}</div>`;
+  return section('原料与供货方',['materials','suppliers'])+section('种植与养殖基地',['plots','ponds']);
+}
+function personal(){
+  return `<section class="surface account"><i class="tile-icon">${icon('building')}</i><div><b>禾源食品</b><p class="muted">138****1234　采集员</p></div></section>
+  <div class="list flat-list">${entry('员工管理','','employees','','','user')}
+    ${entry('采集规范说明','','guide','','','book')}</div>${button('退出登录','logout','button logout wide')}`;
+}
+const employeeStatuses=['启用','禁用'];
+const maskEmployeePhone=phone=>phone.replace(/^(\d{3})\d{4}(\d{4})$/,'$1****$2');
+function employeeRows(){
+  const query=(screen.query||'').trim().toLowerCase();
+  const status=screen.status||'';
+  const employees=db.employees.filter(employee=>{
+    if(status&&employee['状态']!==status)return false;
+    return [employee['用户名称'],employee['用户手机号'],employee['用户邮箱']]
+      .some(value=>value.toLowerCase().includes(query));
+  });
+  return employees.slice().reverse().map(employee=>{
+    const description=[maskEmployeePhone(employee['用户手机号']),employee['用户邮箱']].filter(Boolean).join(' · ');
+    return entry(employee['用户名称'],description,'edit-employee',`data-id="${esc(employee.id)}"`,
+      badge(employee['状态'],employee['状态']==='禁用'?'disabled-employee':''),'user');
+  }).join('')||`<div class="empty">${db.employees.length?'暂无匹配的员工':'暂无员工'}</div>`;
+}
+function employeeView(){
+  return `<div class="employee-toolbar">
+    <label class="search-wrap">${icon('search')}<input id="employee-search" class="search" type="search"
+      aria-label="搜索名称、手机号或邮箱" placeholder="搜索名称、手机号或邮箱" value="${esc(screen.query)}"></label>
+    <select id="employee-status" aria-label="状态筛选">
+      <option value="">全部状态</option>
+      ${employeeStatuses.map(status=>`<option value="${status}" ${screen.status===status?'selected':''}>${status}</option>`).join('')}
+    </select></div>
+    <div id="employee-results" class="flat-list">${employeeRows()}</div>
+    <div class="actions">${button(icon('plus')+'添加员工','new-employee','button primary')}</div>`;
+}
+function startEmployee(employee){
+  const fields=[
+    F('用户名称'),F('用户手机号',employee?'derived':'tel'),
+    F('用户邮箱','email',false),F('状态','radio',true,employeeStatuses)
+  ];
+  if(employee)fields.unshift(F('用户编码','derived',false),F('创建时间','derived',false));
+  formPage({kind:'employee',id:employee?.id,title:employee?'编辑员工信息':'添加员工',
+    fields,values:employee?{...employee}:{'状态':'启用'}});
+}
+function batchRow(lot){
+  return {lot:lot.id,'成品批次':lot.code,'生产日期':lot.date};
+}
+function upgradeRecords(data){
+  // Convert previous single-lot drafts and submissions without changing their IDs or attachments.
+  for(const rec of data.records){
+    if(rawStage(rec.stage)||rec.groups?.['成品批次'])continue;
+    const lot=data.lots.find(l=>l.id===rec.lot);
+    rec.groups||={};
+    if(lot){
+      rec.product=lot.product;
+      const row=batchRow(lot);
+      for(const name of ['生产数量','成品生产数量','损耗数量','包装数量','库位','入库数量','综合判定','出库商品数量','保质期至']){
+        if(rec.v[name]!=null){row[name]=rec.v[name];delete rec.v[name];}
+      }
+      row['生产日期']=rec.v['生产日期']||lot.date;
+      rec.groups['成品批次']={rows:[row],meta:{}};
+      delete rec.v['成品批次'];delete rec.v['生产日期'];delete rec.lot;
+    }
+    if(rec.stage==='inspect')for(const row of rec.groups['成品检测明细']?.rows||[])row['适用批次']??='*';
+    if(rec.stage==='outbound'){
+      const row={};
+      for(const [name] of source.transport.fields){
+        if(rec.v[name]!=null){row[name]=rec.v[name];delete rec.v[name];}
+      }
+      if(Object.keys(row).length)rec.groups[source.transport.title]={rows:[row],meta:{}};
+    }
+  }
+  for(const rec of data.records.filter(r=>r.stage==='outbound')){
+    if(!rec.groups['运输记录']){
+      const row={'适用批次':'*'};
+      for(const name of ['订单号','出库时间','收货方']){
+        if(rec.v[name]!=null){row[name]=rec.v[name];delete rec.v[name];}
+      }
+      if(Object.keys(row).length>1)rec.groups['运输记录']={rows:[row],meta:{}};
+    }
+    for(const row of rec.groups['运输温度记录']?.rows||[])row['适用批次']??='*';
+  }
+  delete data.selected;
+  for(const doc of data.cert){
+    doc.products??=Number.isInteger(doc.product)?[doc.product]:[];
+    doc.custom??=!Object.hasOwn(documents,doc.type);
+    if(!doc.scope){
+      doc.scope=doc.custom?'成品':documents[doc.type];
+      if(doc.scope==='原料'){
+        const names=doc.products.map(index=>source.products[index]?.raw);
+        doc.materials=data.master.materials.filter(item=>names.includes(item['原料名称'])).map(item=>item.id);
+        delete doc.products;
+      }
+    }else if(doc.scope==='原料')delete doc.products;
+    delete doc.product;
+  }
+  for(const row of data.records.filter(record=>record.stage==='rawStorage')){
+    row.v['原料名称']??=data.records.find(record=>record.stage==='receive'&&record.id===row.v['验收批次'])?.v['原料名称'];
+  }
+  for(const item of data.master.materials){
+    const template=item['原料类别']+'原料模板';
+    if(materialTemplates.includes(template))item['原料模板']??=template;
+  }
+  if(!data.master.materials.some(item=>item.id===data.material))data.material='';
+  data.employees??=[];
+  data.version=5;
+}
+function stageRows(){
+  const search=String(screen.query||'').trim().toLowerCase();
+  return recordsFor(screen.id).slice().reverse()
+    .filter(r=>[recordName(r),recordSecondary(r),...batchRows(r).map(row=>row['成品批次']),showValue('supplier',r.v['供应商名称'])].some(value=>value.toLowerCase().includes(search)))
+    .map(r=>entry(recordName(r),recordSecondary(r),'show-record',`data-id="${r.id}"`,r.status==='done'?badge('已提交'):badge('草稿','draft'))).join('')
+    ||'<div class="empty">暂无记录</div>';
+}
+function stageView(){
+  const id=screen.id, hint=rawStage(id)?'搜索原料或批次':'搜索成品批次';
+  const name=rawStage(id)?showValue('material',db.material):productName();
+  return `<div class="stage-product"><b>${esc(name)}</b><small>共 ${recordsFor(id).length} 条记录</small></div>
+    <div class="between intro"><div class="search-wrap">${icon('search')}<input class="search" id="stage-search" type="search" aria-label="${hint}" placeholder="${hint}" value="${esc(screen.query)}"></div>
+    ${button(icon('plus')+'新增记录','new-record','button primary',`data-id="${id}"`)}</div>
+    <div id="stage-results" class="list flat-list">${stageRows()}</div>`;
+}
+function optionPairs(type,materialId){
+  switch(type){
+    case 'supplier':return db.master.suppliers.map(r=>[r.id,r['供应商名称']]);
+    case 'selectedMaterial':
+    case 'material':return db.master.materials.map(r=>[r.id,r['原料名称']+' · '+r['原料编码']]);
+    case 'plot':return db.master.plots.map(r=>[r.id,r['地块名称']]);
+    case 'pond':return db.master.ponds.map(r=>[r.id,r['塘号名称']]);
+    case 'rawReceipt':
+    case 'receipt':return db.records.filter(r=>r.stage==='receive'&&r.status==='done'&&r.v['验收结果']==='合格'&&
+      (type==='receipt'||r.v['原料名称']===materialId)).map(r=>[r.id,`${r.v['原料批次']} · ${showValue('material',r.v['原料名称'])} · ${showValue('supplier',r.v['供应商名称'])}`]);
+    default:return [];
+  }
+}
+function showValue(type,val){
+  if(val==null||val==='')return '—';
+  if(typeof val==='object')return val.name;
+  if(type==='scope')return val==='*'?'全部批次':db.lots.find(l=>l.id===val)?.code||val;
+  return optionPairs(type==='rawReceipt'?'receipt':type).find(([id])=>id===val)?.[1]||String(val).replace(/^(\d{4}-\d{2}-\d{2})T/,'$1 ');
+}
+function recordName(r){
+  if(r.stage==='receive')return r.v['原料批次']||'未填写原料批次';
+  if(r.stage==='rawStorage')return r.v['库房']||'原料存储草稿';
+  const lots=batchRows(r);
+  const caption=r.groups['运输记录']?.rows.map(row=>row['订单号']).filter(Boolean).join('、')||r.v['检验单号']||r.v['库房']||productName();
+  return caption+' · '+lots.length+' 个批次';
+}
+function recordSecondary(r){
+  if(rawStage(r.stage)&&!r.v['原料名称'])return '待关联原料的草稿';
+  if(r.stage==='receive')return showValue('material',r.v['原料名称']);
+  if(r.stage==='rawStorage')return showValue('receipt',r.v['验收批次']);
+  return batchRows(r).map(row=>row['成品批次']).join('、')||'未选择批次';
+}
+function masterList(){
+  const config=masters[screen.id];
+  return `<div class="between intro"><div class="search-wrap">${icon("search")}<input class="search" id="master-search" type="search" aria-label="搜索${config.label}" placeholder="搜索编码、名称" value="${esc(screen.query)}"></div>
+    ${button('新增','new-master','button primary',`data-id="${screen.id}"`)}</div><div id="master-results" class="list flat-list">${masterRows()}</div>`;
+}
+function masterRows(){
+  const config=masters[screen.id],term=String(screen.query||'').trim().toLowerCase();
+  return db.master[screen.id].filter(row=>[row[config.title],row[config.fields[0][0]]].some(value=>String(value||'').toLowerCase().includes(term)))
+    .map(row=>entry(row[config.title],row[config.fields[0][0]],'edit-master',`data-id="${row.id}"`,'',config.icon)).join('')||'<div class="surface empty">暂无匹配记录</div>';
+}
+const group=(title,fields,required=false)=>({title,fields,required,meta:[]});
+function stageSchema(id,values={}){
+  const product=source.products[db.product];
+  const material=db.master.materials.find(item=>item.id===values['原料名称']);
+  const selected=(fields,names)=>fields.filter(([name])=>names.includes(name));
+  const batch=(fields)=>({...group('成品批次',fields,true),batch:true});
+  const base=F('成品名称','product');
+  switch(id){
+    case 'receive':
+      return {raw:true,fields:[F('原料批次'),...source.receive.map(field=>field[0]==='原料名称'?F('原料名称','selectedMaterial'):field),F('来源地块','plot',false),F('来源塘号','pond',false)], panels:[
+        ['原料资质',source.qualification],
+        ['原料验收检测',source.senses.filter(([name])=>!name.startsWith('快检')||material?.['原料类别']==='蔬菜'||values[name])]
+      ],groups:[source.check]};
+    case 'rawStorage':
+      return {raw:true,fields:[F('原料名称','selectedMaterial'),F('验收批次','rawReceipt'),F('库房'),F('库位'),F('入库数量','number'),F('单位','text',false),F('入库时间','datetime-local')],groups:[source.storage]};
+    case 'productStorage':
+      return {fields:[base,F('库房'),F('单位','text',false),F('入库时间','datetime-local'),...(product.cold?[source.coldRoom.meta.at(-1)]:[])],
+        groups:[batch([F('库位'),F('入库数量','number')]),source.storage]};
+    case 'process':{
+      const common=structuredClone(source.common);
+      common[0].fields=[F('验收批次','receipt'),...common[0].fields.map(field=>['原料名称','原料供应商名称','原料生产日期'].includes(field[0])?F(field[0],'derived',field[2]):field)];
+      return {fields:[source.process[0]],groups:[
+        batch([...selected(source.process,['生产数量']),...source.supplement]),
+        ...common.slice(0,3),...product.modules.flatMap(module=>source.modules[module]),...common.slice(3,6),
+        ...(product.cold?[source.coldRoom]:[]),common[6]]};
+    }
+    case 'inspect':
+      return {fields:[base,F('检验单号'),F('检验日期','date'),F('检验人'),F('复核人','text',false)],
+        panels:[['检测报告',[F('本批检验报告','file'),F('成品型式检验报告','file',false)]]],
+        groups:[batch([F('综合判定','select',true,['合格','不合格'])]),group('成品检测明细',[F('适用批次','scope'),...source.check.fields.slice(0,4)],true)]};
+    case 'outbound':
+      return {fields:[base],
+        panels:[['随货资料',[F('生产许可证','file',false),F('成品型式检验报告','file',false),F('出库凭证','file',false)]]],
+        groups:[batch(selected(source.outbound,['出库商品数量','保质期至'])),
+          group('运输记录',[F('适用批次','scope'),...selected(source.outbound,['订单号','出库时间']),F('收货方')],true),
+          ...(product.cold?[group(source.transport.title,[F('适用批次','scope'),...source.transport.fields],true)]:[])],
+        transportNA:!product.cold};
+  }
+}
+const batchFields=[F('成品批次'),F('生产日期','date')];
+function formPage(next){
+  form={values:{},groups:{},panels:[],opened:new Set(),dirty:false,back:screen,...next};
+  go('form');
+}
+function fieldHTML(field,value,attrs,editable=true){
+  const [label,type,need,options]=field, id=attrs.group!==undefined?'field-g'+attrs.group+'-'+attrs.row+'-'+attrs.index:'field-'+attrs.index;
+  const data=`data-name="${esc(label)}" ${attrs.group!==undefined?`data-group="${esc(attrs.group)}" data-row="${attrs.row}"`:''}`;
+  const required=need?'<em aria-label="必填">*</em>':'';
+  const file=type==='file'||type==='evidence';
+  let control;
+  if(!editable){
+    return `<div class="field read"><span>${esc(label)}</span><div>${file&&typeof value==='object'?`${esc(value.name)} ${button('查看附件','preview','text-btn',data)}`:esc(showValue(type,value))}</div></div>`;
+  }
+  if(type==='certScope')return certScopeHTML(value);
+  if(file){
+    const canRef=form.kind==='record'&&(rawStage(form.stage)?label==='营业执照':refFields.includes(label));
+    control=`<label class="file-picker">${icon('camera')}${value&&typeof value==='object'?'更换附件':'上传附件'}<input type="file" accept="image/*,.pdf,video/mp4" ${data} id="${id}" aria-label="${esc(label)}"></label>${value&&typeof value==='object'?`<div class="upload-current">${esc(value.name)} ${button('查看','preview','text-btn',data)} ${button('移除','clear-file','text-btn',data)}</div>`:''}
+      ${canRef&&value?.ref&&!rawStage(form.stage)&&!currentRef(value)?'<small class="bad">资质已变更或不再适用，请移除或重新引用</small>':''}
+      ${canRef?button('引用已维护资料','reference','text-btn',data):''}
+      ${type==='evidence'?`<input type="text" ${data} placeholder="或输入原始记录说明 / 视频链接" aria-label="${esc(label)}说明" value="${esc(typeof value==='string'?value:'')}">`:''}`;
+  }else if(type==='scope'||type==='select'||['supplier','material','receipt','rawReceipt','plot','pond'].includes(type)){
+    const opts=type==='scope'?[['*','全部批次'],...batchRows(form).map(row=>[row.lot,row['成品批次']])]:type==='select'?options.map(item=>[item,item]):optionPairs(type,form.values['原料名称']);
+    control=`<select id="${id}" ${data}><option value="">请选择</option>${opts.map(([key,description])=>`<option value="${esc(key)}" ${value===key?'selected':''}>${esc(description)}</option>`).join('')}</select>`;
+    if(['receipt','rawReceipt'].includes(type)&&!opts.length)control+='<small>暂无已提交且合格的原料验收记录</small>';
+  }else if(type==='radio'){
+    control=`<div class="radio-options" role="radiogroup" aria-label="${esc(label)}">${options.map((option,i)=>
+      `<label><input type="radio" id="${id}${i||''}" name="${id}" ${data} value="${esc(option)}"
+        ${value===option?'checked':''}>${esc(option)}</label>`).join('')}</div>`;
+  }else if(type==='textarea'){
+    control=`<textarea id="${id}" ${data} placeholder="请输入">${esc(value)}</textarea>`;
+  }else{
+    const readonly=['product','lot','derived','selectedMaterial'].includes(type);
+    const display=type==='selectedMaterial'?showValue(type,value):value;
+    const phoneAttrs=form.kind==='employee'&&type==='tel'?'inputmode="numeric" maxlength="11" autocomplete="tel"':'';
+    control=`<input id="${id}" ${data} type="${readonly?'text':type}" ${readonly?'readonly':''} ${phoneAttrs} ${type==='number'?'min="0" step="any"':''} value="${esc(display)}" placeholder="${readonly?'自动带入':'请输入'}">`;
+  }
+  return `<div class="field ${file?'attachment':type==='textarea'||label.length>10?'stacked':''}"><label for="${id}"><span>${esc(label)}${required}</span></label>${control}${label==='原料模板'?'<small class="field-hint">请根据原料类型，选择对应的模板</small>':''}</div>`;
+}
+function fieldsHTML(fields,values,editable,groupTitle,row,indexStart=0){
+  return fields.map((f,i)=>fieldHTML(f,values[f[0]],{group:groupTitle,row,index:indexStart+i},editable)).join('');
+}
+function batchHTML(section,model,editable){
+  const rows=batchRows(model);
+  const action=editable?button(icon('plus')+'选择批次','choose-batches','add-batch'):'';
+  return `<section class="surface lot-card" data-section="成品批次">
+    <div class="between"><h2>成品批次 <small>已选 ${rows.length} 个</small></h2>${action}</div>
+    ${rows.length?rows.map((row,i)=>`<section class="entry lot-line">
+      <header><div><b>${esc(row['成品批次'])}</b><small>生产日期　${esc(row['生产日期'])}</small></div>
+      ${editable?button('移除','remove-lot','text-btn',`data-id="${esc(row.lot)}"`):''}</header>
+      ${fieldsHTML(section.fields,row,editable,section.title,i)}
+    </section>`).join(''):`<p class="lot-hint">${editable?'可多选已有批次，也可以直接新建批次':'暂未选择批次'}</p>`}
+  </section>`;
+}
+let picker;
+function openBatchPicker(){
+  const current=batchRows(form);
+  const lots=productLots().slice().reverse();
+  for(const row of current)if(!lots.some(l=>l.id===row.lot))lots.unshift({id:row.lot,code:row['成品批次'],date:row['生产日期']});
+  picker={lots,chosen:new Set(current.map(row=>row.lot))};
+  openDialog('选择成品批次',`<div class="lot-search search-wrap">${icon('search')}<input type="search" id="lot-search" class="search" placeholder="搜索批次号" aria-label="搜索批次号"></div>
+    <details class="lot-create" ${lots.length?'':'open'}><summary>＋ 新建批次</summary>
+      <form id="create-lot-form" novalidate>
+        <label class="field">成品批次<input id="lot-code" placeholder="输入批次号" autocomplete="off"></label>
+        <label class="field">生产日期<input id="lot-date" type="date" value="${today()}"></label>
+        <p class="bad" role="alert" id="lot-error"></p>
+        <button class="button wide" type="submit">添加并选中</button>
+      </form>
+    </details>
+    <div id="lot-options"></div>
+    <div class="between lot-footer"><label><input type="checkbox" id="lot-all">全选</label>${button('确定','apply-batches','button primary')}</div>`);
+  paintLots();
+}
+function paintLots(){
+  const query=dialogs.querySelector('#lot-search').value.trim().toLowerCase();
+  const visible=picker.lots.filter(l=>l.code.toLowerCase().includes(query));
+  dialogs.querySelector('#lot-options').innerHTML=visible.map(l=>`
+    <label class="lot-option"><input type="checkbox" value="${esc(l.id)}" ${picker.chosen.has(l.id)?'checked':''}>
+    <span><b>${esc(l.code)}</b><small>生产日期　${esc(l.date)}</small></span></label>`).join('')||'<p class="empty">暂无符合条件的批次</p>';
+  refreshCount();
+}
+function refreshCount(){
+  const shown=[...dialogs.querySelectorAll('#lot-options input')];
+  const checked=shown.filter(el=>el.checked).length;
+  const all=dialogs.querySelector('#lot-all');
+  all.disabled=!shown.length;
+  all.checked=checked>0&&shown.length===checked;
+  all.indeterminate=checked>0&&checked<shown.length;
+  dialogs.querySelector('[data-act="apply-batches"]').textContent='确定（'+picker.chosen.size+'）';
+}
+function addPickerLot(){
+  const code=dialogs.querySelector('#lot-code').value.trim(),date=dialogs.querySelector('#lot-date').value;
+  const err=dialogs.querySelector('#lot-error');
+  if(!code||!date){err.textContent='请填写成品批次和生产日期';return;}
+  if(picker.lots.some(l=>l.code===code)){err.textContent='该批次已存在，请从列表选择';return;}
+  const id=uid();
+  picker.lots.unshift({id,code,date});
+  picker.chosen.add(id);
+  dialogs.querySelector('#lot-search').value='';
+  dialogs.querySelector('#lot-code').value='';
+  err.textContent='';
+  dialogs.querySelector('.lot-create').open=false;
+  paintLots();
+  dialogs.firstChild.scrollTop=0;
+}
+function applyBatches(){
+  const kept=batchRows(form).filter(row=>picker.chosen.has(row.lot));
+  const additions=picker.lots.filter(l=>picker.chosen.has(l.id)&&!kept.some(row=>row.lot===l.id));
+  closeDialog();
+  replaceBatches([...kept,...additions.map(batchRow)]);
+  locateSection('成品批次');
+}
+function removeLot(id){
+  replaceBatches(batchRows(form).filter(row=>row.lot!==id));
+}
+function replaceBatches(rows){
+  form.groups['成品批次'].rows=rows;
+  for(const record of Object.values(form.groups).flatMap(g=>g.rows).filter(row=>'适用批次' in row)){
+    if(record['适用批次']!=='*'&&!rows.some(r=>r.lot===record['适用批次']))record['适用批次']='';
+  }
+  form.dirty=true;
+  paintForm();
+}
+document.addEventListener('input',event=>{
+  if(event.target.id==='lot-search')paintLots();
+});
+document.addEventListener('change',event=>{
+  const el=event.target;
+  if(!el.matches('#lot-all,#lot-options input'))return;
+  const nodes=el.id==='lot-all'?dialogs.querySelectorAll('#lot-options input'):[el];
+  for(const checkbox of nodes){
+    checkbox.checked=el.checked;
+    if(el.checked)picker.chosen.add(checkbox.value);
+    else picker.chosen.delete(checkbox.value);
+  }
+  refreshCount();
+});
+
+function groupHTML(section,form,editable,index){
+  const value=form.groups[section.title]||{rows:[],meta:{}};
+  if(!editable&&!value.rows.length)return '';
+  return `<details class="surface group" data-section="${esc(section.title)}" ${form.opened?.has(section.title)||!editable?'open':''}>
+    <summary>${esc(section.title)}${section.required&&editable?'<em class="bad" aria-label="必填">*</em>':''}<small>${value.rows.length} 条</small></summary>
+    <div class="group-body">${value.rows.length?fieldsHTML(section.meta,value.meta,editable,section.title,'meta',index*1000):''}
+      ${value.rows.map((row,i)=>`<section class="entry"><header><span>记录 ${i+1}</span>${editable?button('移除','remove-row','text-btn',`data-group="${esc(section.title)}" data-row="${i}"`):''}</header>
+      ${fieldsHTML(section.fields,row,editable,section.title,i,index*1000)}</section>`).join('')}
+      ${editable?button('＋ 添加记录','add-row','button outline wide',`data-group="${esc(section.title)}"`):''}
+    </div></details>`;
+}
+function fullForm(model,editable){
+  let offset=model.fields.length;
+  return `<section class="surface fields" data-section="基本信息"><h2>基本信息</h2>${fieldsHTML(model.fields,model.values,editable)}</section>
+    ${formBlocks(model).map((section,index)=>{
+      if(section.refs)return referenceHTML(model,editable);
+      if(section.batch)return batchHTML(section,model,editable);
+      if(!section.panel)return groupHTML(section,model,editable,index+1);
+      const html=fieldsHTML(section.panel,model.values,editable,undefined,undefined,offset);
+      offset+=section.panel.length;
+      return `<section class="surface data-panel" data-section="${esc(section.title)}"><h2>${esc(section.title)}</h2>${html}</section>`;
+    }).join('')}
+    ${model.transportNA?'<div class="surface transport-na between"><b>运输温度记录</b><small>不适用</small></div>':''}`;
+}
+function sectionPicker(model){
+  const titles=['基本信息',...formBlocks(model).map(s=>s.title)];
+  if(titles.length<3&&!model.groups['成品批次'])return '';
+  const section=model.activeSection||titles[0];
+  return `<div class="sections">${titles.map(title=>button(esc(title),'section','',`data-id="${esc(title)}" aria-pressed="${title===section}"`)).join('')}</div>`;
+}
+function locateSection(title){
+  const section=[...app.querySelectorAll('[data-section]')].find(node=>node.dataset.section===title);
+  if(!section)return;
+  if(section.matches('details'))section.open=true;
+  section.scrollIntoView?.({block:'start'});
+  updateSections(title);
+}
+function updateSections(title){
+  if(!form||!app.querySelector('.sections'))return;
+  if(!title){
+    const visible=[...app.querySelectorAll('[data-section]')].filter(node=>node.getBoundingClientRect().top<=120);
+    title=visible.at(-1)?.dataset.section||'基本信息';
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-1){
+      const selected=[...app.querySelectorAll('[data-section]')].find(node=>node.dataset.section===form.activeSection);
+      if(selected&&selected.getBoundingClientRect().top>=100)return;
+      title=[...app.querySelectorAll('[data-section]')].at(-1).dataset.section;
+    }
+  }
+  form.activeSection=title;
+  const strip=app.querySelector('.sections');
+  for(const btn of strip.children){
+    const active=btn.dataset.id===title;
+    btn.setAttribute('aria-pressed',String(active));
+    if(active)strip.scrollLeft=btn.offsetLeft-(strip.clientWidth-btn.offsetWidth)/2;
+  }
+}
+window.addEventListener('scroll',()=>updateSections(),{passive:true});
+// A processing draft owns all the data. Navigation only changes which part is mounted.
+const processing=()=>form?.stage==='process';
+const processRows=section=>form.groups[section.title]?.rows||[];
+function processSteps(){
+  return formBlocks(form).map(section=>{
+    const {title,batch,refs,required}=section;
+    const rows=processRows(section),meta=form.groups[title]?.meta||{};
+    const count=refs?(form.values['引用资质']||[]).length:rows.length;
+    const started=refs?count>0:!!(Object.values(meta).some(Boolean)||rows.some(row=>section.fields.some(([key])=>row[key]!=null&&row[key]!=='')));
+    const issue=blockIssue(section);
+    const needed=!!required||count>0;
+    return {...section,count,started,needed,issue,done:needed&&!issue};
+  });
+}
+function stepTitle(){
+  return form.review?'整单全览':form.step||'生产加工';
+}
+function processProgress(steps){
+  const needed=steps.filter(s=>s.needed),done=needed.filter(s=>s.done).length;
+  return `<section class="surface task-progress">
+    <div class="between"><h2>${esc(productName())}</h2><span>${batchRows(form).length} 个批次</span></div>
+    <div class="between"><small>${done===needed.length?'已完成填写，可进行整单全览':'填写进度'}</small><b>${done} / ${needed.length}</b></div>
+    <progress max="${needed.length}" value="${done}" aria-label="填写进度"></progress>
+  </section>`;
+}
+function processContinueLabel(steps){
+  if(steps.every(s=>!s.issue))return '整单全览';
+  return steps.some(s=>s.started)?'继续填写':'开始填写';
+}
+function processList(steps){
+  const batch=steps.find(s=>s.batch);
+  const items=steps.filter(s=>!s.batch).map(s=>{
+    const state=s.done?'已完成':s.started?'填写中':s.required?'待填写':s.needed?'待补充':'选填';
+    const details=s.title==='工序过程记录'?processRows(s).map(r=>r['工序名称']).filter(Boolean).join('、'):'';
+    const sub=details||(s.started&&s.count?s.count+(s.refs?' 份资质':' 条记录'):'');
+    const status=s.done?'complete':s.started||s.needed&&!s.required?'partial':'';
+    return button(`<span><b>${esc(s.title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><small>${state}</small>${arrow()}`,
+      'process-step','task-row '+status,`data-id="${esc(s.title)}"`);
+  }).join('');
+  return `<form id="edit-form" novalidate>
+    ${processProgress(steps)}
+    ${batchHTML(batch,form,true)}
+    <div class="surface step-list">${items}</div>
+    ${form.id?button('删除草稿','delete-draft','text-btn discard-task'):''}
+    <p id="form-error" class="bad" hidden tabindex="-1"></p>
+    <div class="actions">${button('保存草稿','save-draft','button outline')}<button id="process-continue" class="button primary">${processContinueLabel(steps)}</button></div>
+  </form>`;
+}
+function processEditor(s){
+  const rows=processRows(s);
+  const i=Math.max(0,Math.min(form.row||0,rows.length-1));
+  form.row=i;
+  const step=esc(s.title),named=s.title==='工序过程记录',unit=named?'工序':'记录';
+  const meta=s.meta.length&&rows.length?`<section class="surface fields"><h2>本段信息</h2>${fieldsHTML(s.meta,form.groups[s.title].meta,true,s.title,'meta')}</section>`:'';
+  const choices=rows.length>1?`<div class="record-strip">${rows.map((row,j)=>{
+    const label=row['工序名称']||row['原料名称']||row['添加剂名称']||unit+' '+(j+1);
+    return button(esc(label),'process-row','',`aria-pressed="${j===i}" data-id="${j}"`);
+  }).join('')}</div>`:'';
+  return `<div data-section="${step}">${meta}
+    <section class="surface fields step-fields">
+      <div class="between"><h2>${named?'工序明细':'记录明细'} <small>${rows.length?' '+(i+1)+' / '+rows.length:''}</small></h2>
+      ${button(icon('plus')+'添加'+unit,'add-row','add-batch',`data-group="${step}"`)}</div>
+      ${choices}
+      ${rows.length?fieldsHTML(s.fields,rows[i],true,s.title,i):`<p class="cert-hint">${s.required?'请添加至少一条记录。':'如本次未涉及，可直接返回清单。'}</p>`}
+      ${rows.length&&(rows.length>1||!s.required)?button('移除此'+unit,'process-remove','text-btn discard-task'):''}
+    </section></div>`;
+}
+function processingView(){
+  const steps=processSteps();
+  if(form.review){
+    return `<form id="edit-form" novalidate>
+      ${processProgress(steps)}
+      ${steps.filter(s=>s.needed).map((s,index)=>{
+        const content=s.batch?batchHTML(s,form,false):s.refs?referenceHTML(form,false):groupHTML(s,form,false,index+1);
+        return `<div class="review-part">${content}${button('修改','process-step','text-btn',`data-id="${esc(s.title)}" aria-label="修改${esc(s.title)}"`)}</div>`;
+      }).join('')}
+      <p id="form-error" class="bad" hidden tabindex="-1"></p>
+      <div class="actions">${button('返回清单','process-list','button outline')}<button class="button primary">确认提交</button></div></form>`;
+  }
+  if(!form.step)return processList(steps);
+  const s=steps.find(s=>s.title===form.step);
+  const other=steps.some(step=>step!==s&&step.issue);
+  return `<form id="edit-form" novalidate>
+    <div class="step-context between"><div><b>${esc(productName())}</b><small>${batchRows(form).length} 个批次 · ${s.required?'必填':'选填'}</small></div>
+    ${button('填写清单','process-list','text-btn')}</div>
+    ${s.refs?referenceHTML(form,true):processEditor(s)}
+    <p id="form-error" class="bad" hidden tabindex="-1"></p>
+    <div class="actions">${button('暂存并返回','process-pause','button outline')}<button class="button primary">${other?'保存并继续':'保存并全览'}</button></div></form>`;
+}
+function processPage(step='',review=false,row=0){
+  if(pendingFiles){notice('附件仍在读取，请稍候');return;}
+  if(review){
+    const missing=processSteps().find(s=>s.issue);
+    if(missing){step=missing.title;review=false;row=missing.issue.row||0;notice(missing.issue.message);}
+  }
+  if(!form.step&&!form.review)form.listY=window.scrollY;
+  const openBatch=step==='成品批次';
+  form.step=openBatch?'':step;
+  form.review=review;
+  form.row=row;
+  render();
+  window.scrollTo(0,step||review?0:form.listY||0);
+  if(openBatch){
+    locateSection('成品批次');
+    const issue=blockIssue(form.schemaGroups.find(section=>section.batch));
+    if(issue)showError(issue.message,issue.row);
+  }
+  syncRowTab();
+}
+function syncRowTab(){
+  const current=app.querySelector('.record-strip [aria-pressed=true]');
+  if(current)current.parentElement.scrollLeft=current.offsetLeft-12;
+}
+function completeStep(){
+  const steps=processSteps();
+  const next=steps.find(s=>s.issue);
+  if(!form.step){
+    processPage(next?.title||'',!next,next?.issue.row||0);
+    return;
+  }
+  const current=steps.find(s=>s.title===form.step);
+  if(!current)return;
+  if(current.issue){
+    const {message,row}=current.issue;
+    if(row!==undefined&&row!==form.row){form.row=row;paintForm();}
+    showError(message,row);
+    return;
+  }
+  if(saveForm(true,true))processPage(next?.title||'',!next,next?.issue.row||0);
+}
+function removeProcessRow(){
+  const bucket=form.groups[form.step];
+  bucket.rows.splice(form.row,1);
+  if(!bucket.rows.length)bucket.meta={};
+  form.dirty=true;
+  paintForm();
+}
+
+function formView(){
+  if(processing())return processingView();
+  const record=form.kind==='record', master=form.kind==='master';
+  return `${sectionPicker(form)}${form.kind==='batch'?`<div class="batch-context">成品名称 <b>${esc(productName())}</b></div>`:''}
+  <form id="edit-form" novalidate>
+    ${form.kind==='employee'?'<p class="employee-notice">为保障数据安全，请及时禁用已离职的采集人员账号。</p>':''}
+    ${fullForm(form,true)}
+    ${master&&form.id?button('删除此条记录','delete-master','button danger wide'):''}
+    <p id="form-error" class="bad" hidden tabindex="-1"></p>
+    <div class="actions">${record?button('保存草稿','save-draft','button outline'):form.kind==='employee'?button('取消','back','button outline'):''}
+    <button class="button primary">${record?'提交记录':form.kind==='employee'?'确认':'保存'}</button></div>
+  </form>`;
+}
+function detailView(){
+  const r=db.records.find(item=>item.id===screen.id);
+  if(!r)return '<p class="empty">该记录已不存在</p>';
+  const schema=stageSchema(r.stage,r.v);
+  return `<div class="between intro"><b>${esc(recordName(r))}</b>${r.status==='done'?badge('已提交'):badge('草稿','draft')}</div>
+    ${fullForm({...schema,values:r.v,groups:r.groups,schemaGroups:schema.groups},false)}
+    ${r.status==='draft'?`<div class="actions">${button('删除草稿','delete-draft','button danger')}${button('继续填写','edit-record','button primary',`data-id="${r.id}"`)}</div>`:''}`;
+}
+function render(){
+  app.dataset.page=screen.name;
+  if(screen.name==='login'){app.innerHTML=login();return;}
+  const staticTitles={work:'生产过程',shield:'资质维护',data:'主数据',user:'个人中心',employees:'员工管理',guide:'采集规范说明'};
+  const views={work,shield:credentials,data:dataView,user:personal,employees:employeeView,guide:()=>guide,stage:stageView,masterList,form:formView,detail:detailView};
+  const title=staticTitles[screen.name]||
+    (screen.name==='stage'?stages.find(([id])=>id===screen.id)[1]
+      :screen.name==='masterList'?masters[screen.id].label
+      :screen.name==='form'?(processing()?stepTitle():form.title):'采集记录详情');
+  const root=rootTab(screen.name);
+  app.innerHTML=`${headerBar(title)}<main class="content ${root?'':'sub'}">
+    ${views[screen.name]()}</main>${root?bottom():''}`;
+}
+function paintForm(){
+  const y=window.scrollY;
+  const old=app.querySelector('main');
+  old.innerHTML=formView();
+  if(processing())syncRowTab();
+  if(form.activeSection)updateSections(form.activeSection);
+  window.scrollTo(0,y);
+}
+function formTarget(el,model=form){
+  if(el.dataset.group){
+    const bucket=model.groups[el.dataset.group];
+    return el.dataset.row==='meta'?bucket.meta:bucket.rows[Number(el.dataset.row)];
+  }
+  return model.values;
+}
+function startRecord(id,old){
+  const values=old?structuredClone(old.v):rawStage(id)?{'原料名称':db.material}:{'成品名称':productName()};
+  if(rawStage(id)&&!values['原料名称'])values['原料名称']=db.material;
+  if(id==='receive'&&(!old||!old.v['原料名称'])){
+    const material=db.master.materials.find(item=>item.id===db.material);
+    values['供应商名称']||=material?.['默认上游供应商'];
+    values['来源地块']||=material?.['默认地块'];
+    values['来源塘号']||=material?.['默认塘号'];
+  }
+  const schema=stageSchema(id,values);
+  const groups=old?structuredClone(old.groups):{};
+  if(!rawStage(id)){
+    const available=productLots();
+    groups['成品批次']||={rows:!old&&available.length===1?[batchRow(available[0])]:[],meta:{}};
+  }
+  for(const section of schema.groups) if(section.required&&!groups[section.title]){
+    groups[section.title]={rows:[section.fields.some(([,type])=>type==='scope')?{'适用批次':'*'}:{}],meta:{}};
+  }
+  formPage({kind:'record',id:old?.id,stage:id,title:(old?'编辑':'新增')+stages.find(([key])=>id===key)[1],
+    ...schema,schemaGroups:schema.groups,values,groups,opened:new Set(schema.groups.filter(item=>item.required).map(item=>item.title))});
+}
+function checkFields(fields,values){
+  for(const [label,type,need] of fields){
+    const value=values[label];
+    if(type==='certScope'&&!value?.length)return '请至少选择一个「适用'+values['适用范围']+'」';
+    if(need&&(value==null||typeof value==='string'&&!value.trim()))return '请填写「'+label+'」';
+    if(type==='number'&&value!==''&&value!=null&&(!Number.isFinite(Number(value))||Number(value)<0))return '「'+label+'」须为非负数字';
+    if(['receipt','rawReceipt'].includes(type)&&value&&!optionPairs(type,form.values['原料名称']).some(([id])=>id===value))return '请重新选择已验收合格的原料批次';
+  }
+}
+function formBlocks(model){
+  const blocks=[...(model.schemaGroups||[])];
+  const panels=(model.panels||[]).map(([title,fields])=>({title,panel:fields}));
+  const before=blocks.filter(s=>s.batch||s.title==='运输记录').length;
+  if(model.raw||model.groups?.['成品批次'])panels.unshift({title:'引用资质',refs:true});
+  blocks.splice(before,0,...panels);
+  return blocks;
+}
+function blockIssue(section){
+  const problem=(message,row)=>({message,row});
+  if(section.refs){
+    const invalid=(form.values['引用资质']||[]).find(file=>!currentRef(file));
+    if(invalid)return problem('引用资质 · '+invalid.title+' 已变更或不再适用，请移除后重新选择');
+    for(const field of refFields){
+      const file=form.values[field];
+      if(file?.ref&&!currentRef(file))return problem('「'+field+'」已变更或不再适用，请移除或重新引用');
+    }
+    return;
+  }
+  if(section.panel){
+    const error=checkFields(section.panel,form.values);
+    if(error)return problem(error);
+    return;
+  }
+  const {rows,meta}=form.groups[section.title]||{rows:[],meta:{}};
+  if(!rows.length){
+    if(section.batch)return problem('请至少选择一个「成品批次」');
+    if(section.required)return problem('请至少添加一条「'+section.title+'」');
+    return;
+  }
+  const prefix=section.title+' · ';
+  const error=checkFields(section.meta,meta);
+  if(error)return problem(prefix+error);
+  if(meta['本段开始时间']>meta['本段结束时间'])return problem(prefix+'「本段结束时间」须晚于开始时间');
+  for(const [index,row] of rows.entries()){
+    const message=checkFields(section.fields,row)||(row['保质期至']<row['生产日期']?'「保质期至」不能早于生产日期':'');
+    if(message)return problem(prefix+(section.batch?row['成品批次']+' · ':rows.length>1?'第 '+(index+1)+' 条 · ':'')+message,index);
+  }
+  if(section.fields.some(([,type])=>type==='scope')){
+    const missing=batchRows(form).find(lot=>!rows.some(row=>['*',lot.lot].includes(row['适用批次'])));
+    if(missing)return problem(prefix+missing['成品批次']+' 尚无'+section.title);
+  }
+}
+function validateForm(){
+  if(form.kind==='record'&&!rawStage(form.stage)&&!batchRows(form).length)return '请至少选择一个「成品批次」';
+  const top=checkFields(form.fields,form.values);
+  if(top)return top;
+  for(const section of formBlocks(form)){
+    const issue=blockIssue(section);
+    if(issue){form.invalidRow=issue.row;return issue.message;}
+  }
+  for(const [start,end] of [['生产日期','保质日期'],['生产日期','保质期至'],['签发日期','有效期至']]){
+    if(form.values[start]&&form.values[end]&&form.values[start]>form.values[end])return end+'须晚于或等于'+start;
+  }
+}
+function showError(message,invalidRow){
+    const node=document.querySelector('#form-error');
+    node.hidden=false;
+    node.textContent=message;
+    let label=message.match(/「(.+?)」/)?.[1];
+    if(form.kind==='cert'&&['适用原料','适用成品'].includes(label))label='适用对象';
+    const section=[...app.querySelectorAll('[data-section]')].find(item=>message.startsWith(item.dataset.section+' · ')||item.dataset.section===label);
+    if(section?.matches('details'))section.open=true;
+    const input=[...(section||app).querySelectorAll('[data-name]')].find(item=>item.dataset.name===label&&(invalidRow===undefined||item.dataset.row===String(invalidRow))&&item.matches('input,select,textarea,[data-act=choose-scope]'));
+    const target=input?.closest('.field')||section||node;
+    if(target!==node)target.before(node);
+    node.scrollIntoView?.({block:'center'});
+    node.focus({preventScroll:true});
+}
+function saveForm(draft=false,stay=false){
+  if(pendingFiles){notice('附件仍在读取，请稍候');return false;}
+  if(processing()&&!draft&&!form.review){completeStep();return;}
+  const v=form.values;
+  const fail=message=>showError(message,form.invalidRow);
+  if(!draft){
+    delete form.invalidRow;
+    const error=validateForm();
+    if(error){fail(error);return;}
+  }
+  let target,item;
+  if(form.kind==='record'){
+    if(!draft&&form.stage==='receive'&&db.records.some(r=>r.id!==form.id&&r.stage==='receive'&&r.status==='done'&&['原料批次','原料名称','供应商名称'].every(field=>r.v[field]===v[field]))){
+      fail('该供应商的这条原料批次已提交验收');return;
+    }
+    target=db.records;
+    for(const row of batchRows(form)){
+      if(!db.lots.some(lot=>lot.id===row.lot))db.lots.push({id:row.lot,product:db.product,code:row['成品批次'],date:row['生产日期']});
+    }
+    item={id:form.id||uid(),...(rawStage(form.stage)?{}:{product:db.product}),stage:form.stage,status:draft?'draft':'done',v,groups:form.groups,saved:today()};
+  }else if(form.kind==='batch'){
+    if(db.lots.some(lot=>lot.product===db.product&&lot.code===v['成品批次'].trim())){
+      fail('该单品下已有相同成品批次');return;
+    }
+    item={id:uid(),product:db.product,code:v['成品批次'].trim(),date:v['生产日期']};
+    db.lots.push(item);
+  }else if(form.kind==='cert'){
+    const type=v['资质名称'].trim();
+    target=db.cert;
+    const scope=v['适用范围'];
+    const objects=scope==='原料'?{materials:v['适用对象']}:{products:v['适用对象']};
+    item={id:form.id||uid(),type,custom:form.custom,scope,...objects,'附件':v['附件'],'备注':v['备注']||''};
+    if(!form.custom)for(const field of ['证件或报告编号','签发机构','签发日期','有效期至'])item[field]=v[field]||'';
+  }else if(form.kind==='employee'){
+    target=db.employees;
+    const previous=target.find(employee=>employee.id===form.id);
+    const phone=previous?.['用户手机号']||v['用户手机号'].trim();
+    const email=(v['用户邮箱']||'').trim();
+    if(!/^1[3-9][0-9]{9}$/.test(phone)){fail('「用户手机号」须为有效的 11 位手机号');return;}
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('「用户邮箱」格式有误');return;}
+    if(phone===accountPhone||target.some(employee=>employee.id!==form.id&&employee['用户手机号']===phone)){
+      fail('「用户手机号」已存在');return;
+    }
+    if(!employeeStatuses.includes(v['状态'])){fail('请选择「状态」');return;}
+    item={...(previous||newEmployeeMetadata(target)),
+      '用户名称':v['用户名称'].trim(),'用户手机号':phone,'用户邮箱':email,'状态':v['状态']};
+  }else{
+    target=db.master[form.type];
+    const unique=masters[form.type].fields[0][0];
+    if(target.some(record=>record.id!==form.id&&record[unique]===v[unique])){
+      fail('已存在相同的'+unique);return;
+    }
+    item={...v,id:form.id||uid()};
+  }
+  if(target){
+    const index=target.findIndex(row=>row.id===item.id);
+    if(index<0)target.push(item);
+    else target[index]=item;
+  }
+  if(stay){
+    form.id=item.id;
+    // Keep the saved draft independent from later edits and discarded changes.
+    db.records[db.records.indexOf(item)]=structuredClone(item);
+    const saved=persist();
+    form.dirty=!saved;
+    return true;
+  }
+  const back=form.back;
+  form=null;
+  const saved=persist();
+  if(back.name==='detail')go('detail',{...back,id:item.id});
+  else go(back.name,back);
+  if(saved)notice(item.code?'批次 '+item.code+' 已新建':draft?'草稿已保存':item.status==='done'?'采集记录已提交':'已保存');
+}
+function newEmployeeMetadata(employees){
+  const date=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium'});
+  const prefix='US'+date.slice(0,10).replaceAll('-','');
+  const next=employees.filter(employee=>employee['用户编码'].startsWith(prefix)).length+1;
+  return {id:uid(),'用户编码':prefix+String(next).padStart(6,'0'),'创建时间':date};
+}
+function updateInput(el){
+  const target=formTarget(el);
+  if(!target)return;
+  const error=document.querySelector('#form-error');
+  if(error)error.hidden=true;
+  const previous=target[el.dataset.name];
+  target[el.dataset.name]=el.value;
+  if(el.dataset.name==='适用范围'&&previous!==el.value){
+    target['适用对象']=[];
+    form.dirty=true;paintForm();return;
+  }
+  const continueButton=app.querySelector('#process-continue');
+  if(continueButton&&el.dataset.group==='成品批次'){
+    const steps=processSteps();
+    app.querySelector('.task-progress').outerHTML=processProgress(steps);
+    continueButton.textContent=processContinueLabel(steps);
+  }
+  if(processing()&&el.dataset.name==='工序名称'){
+    const tab=app.querySelector('.record-strip [aria-pressed=true]');
+    if(tab)tab.textContent=el.value||'工序 '+(form.row+1);
+  }
+  form.dirty=true;
+  if(el.dataset.name==='供应商名称'&&form.stage==='receive'&&target['营业执照']?.ref&&target['营业执照'].ref!==el.value){
+    delete target['营业执照'];
+    paintForm();
+  }
+  if(el.dataset.name==='验收批次'&&el.dataset.group==='投料记录'){
+    const record=db.records.find(record=>record.id===el.value);
+    target['原料名称']=record?showValue('material',record.v['原料名称']).split(' · ')[0]:'';
+    target['原料供应商名称']=record?showValue('supplier',record.v['供应商名称']):'';
+    target['原料生产日期']=record?.v['生产日期']||'';
+    paintForm();
+  }
+}
+function documentOptions(label){
+  if(label==='营业执照'){
+    const supplier=db.master.suppliers.find(r=>r.id===form.values['供应商名称']);
+    return supplier?.['营业执照']&&(!supplier['资质有效期']||supplier['资质有效期']>=today())
+      ?[[supplier.id,supplier['供应商名称'],supplier['营业执照']]]:[];
+  }
+  if(rawStage(form.stage))return [];
+  const used=new Set((form.values['引用资质']||[]).map(file=>file.ref));
+  return db.cert.filter(doc=>eligible(doc)&&!doc.custom&&doc.type===label&&!used.has(doc.id))
+    .map(doc=>[doc.id,doc.type+' · '+doc['证件或报告编号'],docSnapshot(doc)]);
+}
+let referenceContext;
+function showReferences(el){
+  referenceContext={el,options:documentOptions(el.dataset.name)};
+  openDialog('选择已维护资料',referenceContext.options.map(([id,label,file])=>`<div class="cert-choice">
+    ${entry(label,file.name,'apply-ref',`data-id="${esc(id)}"`)}
+    ${button('预览','preview-reference','text-btn',`data-id="${esc(id)}"`)}
+    </div>`).join('')
+    ||'<p class="empty">暂无适用的有效资料。可在主数据或资质维护中补充，也可为本批次上传附件。</p>');
+}
+let pendingFiles=0;
+let fileDb;
+function attachments(){
+  if(!fileDb)fileDb=new Promise((resolve,reject)=>{
+    const req=indexedDB.open('lxj-supplier-attachments',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('files');
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  return fileDb;
+}
+async function writeAttachment(file){
+  const database=await attachments(), id=uid();
+  return new Promise((resolve,reject)=>{
+    const tx=database.transaction('files','readwrite');
+    tx.objectStore('files').put(file,id);
+    tx.oncomplete=()=>resolve({id,name:file.name,type:file.type});
+    tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+}
+async function loadAttachment(el){
+  const file=el.files[0];if(!file)return;
+  if(file.size>10*1024*1024){notice('单个文件请控制在 10 MB 以内');el.value='';return;}
+  const editing=form, target=formTarget(el);
+  pendingFiles++;
+  try{
+    const stored=await writeAttachment(file);
+    if(form!==editing)return;
+    target[el.dataset.name]=stored;
+    form.dirty=true;
+    paintForm();
+  }catch{notice('附件保存失败，请重试');el.value='';}
+  finally{pendingFiles--;}
+}
+async function preview(el){
+  const record=db.records.find(r=>r.id===screen.id);
+  const model=form||{values:record?.v,groups:record?.groups};
+  const file=el.dataset.refIndex!==undefined?model.values['引用资质']?.[Number(el.dataset.refIndex)]:formTarget(el,model)?.[el.dataset.name];
+  return previewFile(file);
+}
+async function previewFile(file,sourceDialog=null){
+  if(!file)return;
+  if(file.archive||file.sample){
+    openDialog(file.name,`<div class="surface data-panel"><h2>附件归档信息</h2><p>文件名　${esc(file.name)}</p><p>原件未同步到当前设备。</p></div>`,!!sourceDialog);return;
+  }
+  try{
+    const database=await attachments();
+    const blob=await new Promise((resolve,reject)=>{
+      const req=database.transaction('files').objectStore('files').get(file.id);
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+    if(sourceDialog&&(!sourceDialog.isConnected||!sourceDialog.open||dialogs.lastElementChild!==sourceDialog))return;
+    if(!blob){notice('附件文件不在当前浏览器');return;}
+    const url=URL.createObjectURL(blob),src=esc(url);
+    const media=blob.type.startsWith('image/')?`<img src="${src}" alt="${esc(file.name)}">`:blob.type==='application/pdf'?`<iframe title="PDF 预览" src="${src}"></iframe>`:blob.type.startsWith('video/')?`<video controls style="width:100%" src="${src}"></video>`:'';
+    const dialog=openDialog(file.name,media+`<a class="button outline" href="${src}" download="${esc(file.name)}">下载附件</a>`,!!sourceDialog);
+    dialog.addEventListener('close',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true});
+  }catch{notice('暂时无法打开附件');}
+}
+function masterReferenced(type,id){
+  const fieldTypes={plots:['来源地块','默认地块'],ponds:['来源塘号','默认塘号'],
+    materials:['原料名称'],suppliers:['供应商名称','生产商名称','默认上游供应商']}[type];
+  if(type==='materials'&&db.cert.some(doc=>doc.scope==='原料'&&doc.materials.includes(id)))return true;
+  return [...Object.values(db.master).flat(),...db.records.map(rec=>rec.v)].some(row=>fieldTypes.some(key=>row[key]===id));
+}
+function startMaster(type,id){
+  const config=masters[type],item=db.master[type].find(row=>row.id===id);
+  formPage({kind:'master',type,id,title:(id?'编辑':'新增')+config.label,fields:config.fields,values:structuredClone(item||{})});
+}
+function loginError(message){
+  const el=document.querySelector('#login-error');el.textContent=message;el.hidden=!message;
+}
+function updateCodeStatus(){
+  const send=document.querySelector('#send');
+  if(!send||!challenge)return;
+  const seconds=Math.max(0,Math.ceil((challenge.sent+60000-Date.now())/1000));
+  send.disabled=seconds>0;
+  send.textContent=seconds>0?`${seconds} 秒后重发`:'重新获取';
+  if(!seconds)clearInterval(resendTimer);
+}
+function requestCode(){
+  const phone=document.querySelector('#phone').value.trim();
+  if(!/^1[0-9]{10}$/.test(phone)){loginError('请输入有效的手机号');return;}
+  if(phone!==accountPhone){loginError('该手机号未开通，请联系中台管理员');return;}
+  const now=Date.now();
+  if(challenge&&now<challenge.sent+60000)return;
+  challenge={phone,sent:now,until:now+5*60*1000};
+  loginError('');
+  const status=document.querySelector('#code-status');
+  status.hidden=false;
+  status.textContent='验证码已生成，5 分钟内有效';
+  updateCodeStatus();
+  clearInterval(resendTimer);
+  resendTimer=setInterval(updateCodeStatus,1000);
+  document.querySelector('#code').focus();
+}
+document.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(event.target.id==='create-lot-form'){addPickerLot();return;}
+  if(event.target.id==='edit-form'){saveForm();return;}
+  const phone=document.querySelector('#phone').value.trim();
+  if(phone!==accountPhone){loginError('该手机号未开通，请联系中台管理员');return;}
+  if(challenge?.phone!==phone||Date.now()>challenge.until){loginError('请先获取有效验证码');return;}
+  if(document.querySelector('#code').value!==localCode){loginError('验证码不正确');return;}
+  clearInterval(resendTimer);
+  db.session=true;challenge=null;persist();go('work');
+});
+document.addEventListener('input',event=>{
+  const el=event.target;
+  if(el.id==='material-search'){
+    dialogs.querySelector('#material-results').innerHTML=materialPickerResults(el.value);
+  }else if(el.id==='master-search'){
+    screen.query=el.value;
+    document.querySelector('#master-results').innerHTML=masterRows();
+  }else if(el.id==='stage-search'){
+    screen.query=el.value;
+    document.querySelector('#stage-results').innerHTML=stageRows();
+  }else if(el.id==='employee-search'){
+    screen.query=el.value;
+    document.querySelector('#employee-results').innerHTML=employeeRows();
+  }else if(form&&el.dataset.name&&el.matches('input:not([type=file]),textarea')){
+    updateInput(el);
+  }
+});
+document.addEventListener('change',event=>{
+  const el=event.target;
+  if(el.id==='employee-status'){
+    screen.status=el.value;
+    document.querySelector('#employee-results').innerHTML=employeeRows();
+    return;
+  }
+  if(el.id==='scope-all'||el.matches('.scope-options input')){
+    if(el.id==='scope-all')for(const check of dialogs.querySelectorAll('.scope-options input'))check.checked=el.checked;
+    updateScope();return;
+  }
+  if(el.matches('.cert-option input')){
+    const count=dialogs.querySelectorAll('.cert-option input:checked:not(:disabled)').length;
+    const apply=dialogs.querySelector('[data-act=apply-certs]');
+    apply.disabled=!count;apply.textContent=count?'确认引用（'+count+'）':'确认引用';return;
+  }
+  if(!form||!el.dataset.name)return;
+  if(el.type==='file')loadAttachment(el);
+  else if(el.matches('select,input,textarea'))updateInput(el);
+});
+app.addEventListener('toggle',event=>{
+  const el=event.target;
+  if(!form||!el.dataset.section)return;
+  if(!el.isConnected)return;
+  if(el.open)form.opened.add(el.dataset.section);
+  else form.opened.delete(el.dataset.section);
+},true);
+document.addEventListener('click',event=>{
+  const el=event.target.closest('button[data-act]');
+  if(!el)return;
+  const {act,id}=el.dataset;
+  switch(act){
+    case 'section':locateSection(id);break;
+    case 'nav':go(id);break;
+    case 'close':closeDialog();break;
+    case 'back':goBack();break;
+    case 'leave':closeDialog();form.dirty=false;goBack();break;
+
+    case 'send-code':requestCode();break;
+    case 'guide':go('guide',{origin:screen.name});break;
+    case 'logout':confirmDialog('确认退出登录？','退出登录','logout-ok');break;
+    case 'logout-ok':closeDialog();db.session=false;persist();go('login');break;
+    case 'choose-material':openMaterialPicker();break;
+    case 'material':
+      closeDialog();db.material=id;persist();render();break;
+    case 'choose-product':
+      openDialog('切换成品',source.products.map(({name},index)=>entry(name,'','product',`data-id="${index}"`,db.product===index?badge('当前'):'')).join(''));break;
+    case 'product':
+      closeDialog();db.product=Number(id);persist();render();break;
+    case 'choose-batches':openBatchPicker();break;
+    case 'apply-batches':applyBatches();break;
+    case 'remove-lot':removeLot(id);break;
+    case 'new-batch':
+      closeDialog();formPage({kind:'batch',title:'新建成品批次',fields:batchFields,values:{'生产日期':today()}});break;
+    case 'stage':
+      if(!rawStage(id)||db.material)go('stage',{id});
+      break;
+    case 'new-record':startRecord(id);break;
+    case 'show-record':{
+      const record=db.records.find(row=>row.id===id);
+      if(record?.stage==='process'&&record.status==='draft')startRecord('process',record);
+      else go('detail',{id,back:screen});
+      break;
+    }
+    case 'process-step':{
+      const s=processSteps().find(s=>s.title===id);
+      processPage(id,false,s.issue?.row||0);break;
+    }
+    case 'process-list':processPage();break;
+    case 'process-row':
+      if(Number(id)===form.row)break;
+      form.row=Number(id);paintForm();
+      app.querySelector('.step-fields')?.scrollIntoView?.({block:'start'});
+      break;
+    case 'process-pause':if(saveForm(true,true)){processPage();if(!form.dirty)notice('草稿已保存');}break;
+    case 'process-remove':confirmDialog('移除当前明细？','移除','remove-confirm');break;
+    case 'remove-confirm':closeDialog();removeProcessRow();break;
+    case 'edit-record':{
+      const item=db.records.find(row=>row.id===id);
+      startRecord(item.stage,item);break;
+    }
+    case 'save-exit':closeDialog();saveForm(true);break;
+    case 'save-draft':saveForm(true);break;
+    case 'delete-draft':confirmDialog('删除这条采集草稿？','删除','delete-draft-ok');break;
+    case 'delete-draft-ok':
+      db.records=db.records.filter(r=>r.id!==(processing()?form.id:screen.id));
+      if(processing())form.dirty=false;
+      closeDialog();persist();goBack();break;
+    case 'master-list':go('masterList',{id});break;
+    case 'employees':go('employees');break;
+    case 'new-employee':startEmployee();break;
+    case 'edit-employee':{
+      const employee=db.employees.find(row=>row.id===id);
+      if(employee)startEmployee(employee);
+      break;
+    }
+    case 'new-master':startMaster(id);break;
+    case 'edit-master':startMaster(screen.id,id);break;
+    case 'delete-master':
+      if(masterReferenced(form.type,form.id)){notice('此主数据已被记录引用，无法删除');break;}
+      confirmDialog('删除这条主数据？','删除','delete-master-ok');break;
+    case 'delete-master-ok':
+      db.master[form.type]=db.master[form.type].filter(r=>r.id!==form.id);
+      if(form.type==='materials'&&db.material===form.id)db.material='';
+      closeDialog();persist();form.dirty=false;goBack();break;
+    case 'new-custom':startCert();break;
+    case 'new-preset':
+      openDialog('选择预设资质',Object.keys(documents).map(type=>entry(type,'适用'+documents[type],'cert',`data-id="${esc(type)}"`)).join(''));break;
+    case 'cert':closeDialog();startCert(id);break;
+    case 'edit-cert':{
+      const doc=db.cert.find(row=>row.id===id);
+      if(doc)startCert(doc.type,doc);break;
+    }
+    case 'choose-scope':openScope();break;
+    case 'save-scope':saveScope();break;
+    case 'pick-certs':showCertPicker();break;
+    case 'preview-cert':{
+      const doc=db.cert.find(item=>item.id===id&&eligible(item));
+      if(doc)previewFile(doc['附件'],el.closest('dialog'));
+      break;
+    }
+    case 'preview-reference':{
+      const option=referenceContext.options.find(item=>item[0]===id);
+      if(option)previewFile(option[2],el.closest('dialog'));
+      break;
+    }
+    case 'apply-certs':applyCerts();break;
+    case 'drop-cert':form.values['引用资质'].splice(Number(id),1);form.dirty=true;paintForm();break;
+    case 'add-row':{
+      const key=el.dataset.group;
+      form.opened.add(key);
+      const fields=form.schemaGroups.find(s=>s.title===key).fields;
+      (form.groups[key]||={rows:[],meta:{}}).rows.push(fields.some(([,type])=>type==='scope')?{'适用批次':'*'}:{});
+      form.dirty=true;
+      if(processing()){
+        form.row=form.groups[key].rows.length-1;paintForm();
+        app.querySelector('.step-fields')?.scrollIntoView?.({block:'start'});break;
+      }
+      paintForm();
+      const section=[...app.querySelectorAll('details[data-section]')].find(node=>node.dataset.section===key);
+      section?.querySelectorAll('.entry')?.[form.groups[key].rows.length-1]?.scrollIntoView?.({block:'start'});
+      break;
+    }
+    case 'remove-row':{
+      const key=el.dataset.group;
+      form.groups[key].rows.splice(Number(el.dataset.row),1);
+      form.opened.add(key);form.dirty=true;paintForm();break;
+    }
+    case 'reference':showReferences(el);break;
+    case 'apply-ref':{
+      const matching=referenceContext.options.find(item=>item[0]===id);
+      if(matching){
+        const src=referenceContext.el;
+        formTarget(src)[src.dataset.name]={...matching[2],ref:id};
+        form.dirty=true;closeDialog();paintForm();
+      }
+      break;
+    }
+    case 'clear-file':delete formTarget(el)[el.dataset.name];form.dirty=true;paintForm();break;
+    case 'preview':preview(el);break;
+  }
+});
+render();
+
+</script>
+</body>
+</html>
